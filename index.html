@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N3 Standard 2400 Kotoba — Japanese · Myanmar · English</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'Noto Sans JP', 'system-ui', 'sans-serif'],
+            jp: ['Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'Myanmar Text', 'Padauk', 'sans-serif'],
+          },
+          colors: {
+            n3: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', 'Noto Sans Myanmar', 'Noto Sans JP', sans-serif; }
+    .font-jp { font-family: 'Noto Sans JP', sans-serif; }
+    .font-mm { font-family: 'Noto Sans Myanmar', sans-serif; line-height: 1.7; }
+    .perspective { perspective: 1200px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(.22,.82,.26,1); }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .card-shadow { box-shadow: 0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04); }
+    .toast-enter { animation: toastIn 0.25s ease-out forwards; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hide-reading .reading-text { display: none; }
+    .lang-mm-only .en-text { display: none; }
+    .lang-en-only .mm-text { display: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex items-center justify-between h-16 gap-3">
+        <!-- Brand -->
+        <button id="brandBtn" type="button" class="flex items-center gap-2.5 shrink-0 text-left focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-n3-500 to-n3-700 text-white font-bold flex items-center justify-center shadow-sm text-sm font-jp">
+            N3
+          </div>
+          <div class="hidden sm:block leading-tight">
+            <div class="text-sm font-bold text-slate-900 tracking-tight">Standard 2400 Kotoba</div>
+            <div class="text-[11px] text-slate-500 font-medium">JP · မြန်မာ · English</div>
+          </div>
+        </button>
+
+        <!-- Primary Nav Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar py-1" aria-label="Primary Navigation">
+          <button data-tab="explore" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors">
+            Explore
+          </button>
+          <button data-tab="flashcards" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors">
+            Flashcards
+          </button>
+          <button data-tab="quiz" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors">
+            Quiz
+          </button>
+          <button data-tab="progress" type="button" class="nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors">
+            Progress
+          </button>
+        </nav>
+
+        <!-- Quick Settings -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="furiganaToggleBtn" type="button" title="Toggle Furigana Reading"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition-colors whitespace-nowrap">
+            ふりがな: ON
+          </button>
+          <select id="langModeSelect" aria-label="Translation language display"
+            class="text-xs font-semibold bg-slate-100 border border-slate-200 rounded-lg px-2 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-n3-500">
+            <option value="both">MM + EN</option>
+            <option value="mm">မြန်မာ</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Summary Strip -->
+  <section class="bg-gradient-to-r from-n3-800 via-n3-700 to-emerald-600 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-lg sm:text-xl font-bold tracking-tight flex items-center gap-2 flex-wrap">
+          <span class="font-jp">日本語単語 スピードマスター</span>
+          <span class="px-2 py-0.5 text-[11px] font-bold bg-amber-300 text-n3-900 rounded-full">STANDARD 2400</span>
+        </h1>
+        <p class="text-xs sm:text-sm text-emerald-50/90 mt-0.5 font-mm">
+          JLPT N3 Part 1 &amp; Part 2 — ဂျပန် · မြန်မာ · အင်္ဂလိပ် ဝေါဟာရလေ့လာရေးဝဘ်ဆိုဒ်
+        </p>
+      </div>
+      <div class="flex items-center gap-4 shrink-0 text-xs">
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2 text-center">
+          <div id="heroTotalWords" class="text-base font-extrabold leading-none">0</div>
+          <div class="text-emerald-100 mt-1">Words</div>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2 text-center">
+          <div id="heroLearnedCount" class="text-base font-extrabold leading-none">0</div>
+          <div class="text-emerald-100 mt-1">Learned</div>
+        </div>
+        <div class="bg-white/15 backdrop-blur rounded-xl px-3 py-2 text-center">
+          <div id="heroMasteryPct" class="text-base font-extrabold leading-none">0%</div>
+          <div class="text-emerald-100 mt-1">Mastery</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content Container -->
+  <main id="appMain" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+
+    <!-- ==================== VIEW 1: EXPLORE ==================== -->
+    <section id="view-explore" class="view-section space-y-5">
+      <!-- Filter Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 card-shadow space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <!-- Search -->
+          <div class="md:col-span-5 relative">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input id="searchInput" type="text" placeholder="Search Japanese, reading, မြန်မာ, or English..."
+              class="w-full pl-9 pr-8 py-2 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-n3-500 transition" />
+            <button id="clearSearchBtn" type="button" aria-label="Clear search"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">✕</button>
+          </div>
+
+          <!-- Part Selector -->
+          <div class="md:col-span-2">
+            <select id="partFilter" aria-label="Filter by Part"
+              class="w-full py-2 px-3 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-n3-500">
+              <option value="all">All Parts (1 &amp; 2)</option>
+              <option value="1">Part 1 — Theme</option>
+              <option value="2">Part 2 — Structure</option>
+            </select>
+          </div>
+
+          <!-- Unit Selector -->
+          <div class="md:col-span-3">
+            <select id="unitFilter" aria-label="Filter by Unit"
+              class="w-full py-2 px-3 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-n3-500">
+              <option value="all">All Units</option>
+            </select>
+          </div>
+
+          <!-- Status Selector -->
+          <div class="md:col-span-2">
+            <select id="statusFilter" aria-label="Filter by Status"
+              class="w-full py-2 px-3 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-n3-500">
+              <option value="all">All Status</option>
+              <option value="unlearned">Unlearned</option>
+              <option value="learned">Learned ✓</option>
+              <option value="bookmarked">Bookmarked ★</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 text-xs text-slate-500">
+          <div id="exploreResultCount" class="font-medium">Showing 0 words</div>
+          <div class="flex items-center gap-2">
+            <button id="expandAllExBtn" type="button" class="text-n3-700 hover:text-n3-800 font-semibold">Show Examples</button>
+            <span class="text-slate-300">|</span>
+            <button id="resetFiltersBtn" type="button" class="text-slate-600 hover:text-slate-900 font-semibold">Reset Filters</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Word Cards Grid -->
+      <div id="wordGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- Empty State -->
+      <div id="exploreEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <div class="text-3xl mb-2">🔍</div>
+        <h3 class="text-base font-bold text-slate-800">No matching vocabulary found</h3>
+        <p class="text-sm text-slate-500 mt-1">Try adjusting your search keywords, Part, Unit, or status filter.</p>
+        <button id="emptyResetBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-n3-600 text-white text-sm font-semibold hover:bg-n3-700">
+          Clear All Filters
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="view-section hidden max-w-2xl mx-auto space-y-5">
+      <!-- Deck Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 card-shadow flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[200px]">
+          <select id="fcPartFilter" aria-label="Flashcard Part"
+            class="text-xs sm:text-sm py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-medium">
+            <option value="all">All Parts (1 &amp; 2)</option>
+            <option value="1">Part 1</option>
+            <option value="2">Part 2</option>
+          </select>
+          <select id="fcUnitFilter" aria-label="Flashcard Unit"
+            class="text-xs sm:text-sm py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-medium max-w-[220px]">
+            <option value="all">All Units</option>
+          </select>
+          <select id="fcScopeFilter" aria-label="Flashcard Scope"
+            class="text-xs sm:text-sm py-1.5 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-medium">
+            <option value="all">All Words</option>
+            <option value="unlearned">Unlearned Only</option>
+            <option value="bookmarked">Bookmarked Only</option>
+          </select>
+        </div>
+        <button id="fcShuffleBtn" type="button"
+          class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+          Shuffle Deck
+        </button>
+      </div>
+
+      <!-- Deck Progress -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span id="fcCounterText">Card 0 of 0</span>
+          <span id="fcLearnedBadge" class="text-n3-700"></span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="fcProgressBar" class="h-full bg-n3-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 3D Flip Card -->
+      <div id="fcCardWrapper" class="perspective cursor-pointer select-none">
+        <div id="fcInner" class="relative w-full min-h-[340px] sm:min-h-[370px] preserve-3d">
+          <!-- Front -->
+          <div class="absolute inset-0 backface-hidden bg-white rounded-3xl border border-slate-200 card-shadow p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fcFrontBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-n3-50 text-n3-700">Part 1 · Unit 1</span>
+              <div class="flex items-center gap-1.5">
+                <button id="fcSpeakBtn" type="button" aria-label="Pronounce Japanese word"
+                  class="p-2 rounded-full bg-slate-100 hover:bg-n3-100 text-slate-600 hover:text-n3-700 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+                <button id="fcBookmarkBtn" type="button" aria-label="Bookmark word"
+                  class="p-2 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-400 hover:text-amber-500 transition">
+                  <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="text-center my-auto py-4">
+              <div id="fcReading" class="reading-text text-lg sm:text-xl font-medium text-n3-700 font-jp mb-1"></div>
+              <div id="fcWordJp" class="text-4xl sm:text-5xl font-bold text-slate-900 font-jp tracking-wide"></div>
+              <div id="fcPos" class="mt-3 text-xs font-semibold uppercase tracking-wider text-slate-400"></div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400 font-medium">
+              Click card or press <kbd class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">Space</kbd> to flip
+            </div>
+          </div>
+
+          <!-- Back -->
+          <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-white to-n3-50/60 rounded-3xl border border-n3-200 card-shadow p-6 sm:p-8 flex flex-col justify-between overflow-y-auto">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fcBackWordJp" class="text-base font-bold text-slate-900 font-jp"></span>
+              <span id="fcBackReading" class="reading-text text-xs font-medium text-n3-700 font-jp"></span>
+            </div>
+
+            <div class="my-auto py-3 space-y-4">
+              <div class="mm-text">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-0.5">Myanmar Meaning</div>
+                <div id="fcMeaningMm" class="text-xl sm:text-2xl font-semibold text-slate-900 font-mm"></div>
+              </div>
+              <div class="en-text">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-sky-700 mb-0.5">English Meaning</div>
+                <div id="fcMeaningEn" class="text-lg sm:text-xl font-semibold text-slate-800"></div>
+              </div>
+
+              <div id="fcExampleBox" class="bg-white/90 rounded-2xl border border-slate-200 p-3.5 space-y-1.5 text-left">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Example Sentence</span>
+                  <button id="fcSpeakExBtn" type="button" class="text-xs font-semibold text-n3-700 hover:underline flex items-center gap-1">
+                    🔊 Listen
+                  </button>
+                </div>
+                <div id="fcExJp" class="text-sm font-medium text-slate-900 font-jp"></div>
+                <div id="fcExMm" class="mm-text text-xs text-slate-700 font-mm"></div>
+                <div id="fcExEn" class="en-text text-xs text-slate-500"></div>
+              </div>
+            </div>
+
+            <div class="text-center text-xs text-slate-400">Click card to flip back</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div id="fcControls" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <button id="fcPrevBtn" type="button"
+          class="py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+          ← Prev
+        </button>
+        <button id="fcPracticeBtn" type="button"
+          class="py-3 rounded-xl border border-amber-200 bg-amber-50 hover:bg-amber-100 text-amber-800 font-semibold text-sm transition">
+          Need Practice
+        </button>
+        <button id="fcGotItBtn" type="button"
+          class="py-3 rounded-xl bg-n3-600 hover:bg-n3-700 text-white font-semibold text-sm shadow-sm transition">
+          Got It ✓
+        </button>
+        <button id="fcNextBtn" type="button"
+          class="py-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+          Next →
+        </button>
+      </div>
+
+      <div id="fcEmptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+        <div class="text-3xl mb-2">🎉</div>
+        <h3 class="text-base font-bold text-slate-800">No flashcards in this deck</h3>
+        <p class="text-sm text-slate-500 mt-1">Switch the scope to "All Words" or choose another unit.</p>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: QUIZ ==================== -->
+    <section id="view-quiz" class="view-section hidden max-w-2xl mx-auto space-y-5">
+      <!-- Quiz Setup -->
+      <div id="quizSetupPanel" class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 card-shadow space-y-5">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Start a Kotoba Quiz</h2>
+          <p class="text-sm text-slate-500 mt-1">Test your JLPT N3 recall with instant Myanmar &amp; English feedback.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="quizPartSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Part</label>
+            <select id="quizPartSelect" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium">
+              <option value="all">Both Part 1 &amp; Part 2</option>
+              <option value="1">Part 1 — Theme Vocabulary</option>
+              <option value="2">Part 2 — Verbs, Grammar &amp; More</option>
+            </select>
+          </div>
+          <div>
+            <label for="quizUnitSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Unit</label>
+            <select id="quizUnitSelect" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium">
+              <option value="all">All Units</option>
+            </select>
+          </div>
+          <div>
+            <label for="quizModeSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Quiz Mode</label>
+            <select id="quizModeSelect" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium">
+              <option value="jp-en">Japanese → English</option>
+              <option value="jp-mm">Japanese → Myanmar (မြန်မာ)</option>
+              <option value="mm-jp">Myanmar → Japanese</option>
+              <option value="en-jp">English → Japanese</option>
+            </select>
+          </div>
+          <div>
+            <label for="quizCountSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Questions</label>
+            <select id="quizCountSelect" class="w-full py-2.5 px-3 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium">
+              <option value="5">5 Questions</option>
+              <option value="10" selected>10 Questions</option>
+              <option value="15">15 Questions</option>
+              <option value="20">20 Questions</option>
+            </select>
+          </div>
+        </div>
+
+        <button id="startQuizBtn" type="button"
+          class="w-full py-3.5 rounded-xl bg-n3-600 hover:bg-n3-700 text-white font-bold text-sm shadow-sm transition">
+          Start Quiz
+        </button>
+      </div>
+
+      <!-- Active Quiz Panel -->
+      <div id="quizActivePanel" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 card-shadow space-y-5">
+        <div class="flex items-center justify-between text-xs font-bold">
+          <span id="quizProgressLabel" class="text-slate-500">Question 1 / 10</span>
+          <div class="flex items-center gap-3">
+            <span id="quizStreakLabel" class="text-amber-600">🔥 0</span>
+            <span id="quizScoreLabel" class="text-n3-700">Score: 0</span>
+          </div>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quizProgressBar" class="h-full bg-n3-600 transition-all duration-300" style="width: 10%"></div>
+        </div>
+
+        <div class="text-center py-4 space-y-2">
+          <span id="quizPromptUnit" class="inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600"></span>
+          <div id="quizQuestionMain" class="text-3xl sm:text-4xl font-bold text-slate-900"></div>
+          <div id="quizQuestionSub" class="reading-text text-sm font-medium text-n3-700 font-jp"></div>
+          <button id="quizSpeakBtn" type="button" class="mt-1 inline-flex items-center gap-1 text-xs font-semibold text-n3-700 hover:underline">
+            🔊 Play Audio
+          </button>
+        </div>
+
+        <div id="quizOptionsGrid" class="grid grid-cols-1 gap-2.5"></div>
+
+        <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 text-sm border"></div>
+
+        <div class="flex justify-between items-center pt-1">
+          <button id="quitQuizBtn" type="button" class="text-xs font-semibold text-slate-500 hover:text-slate-800">
+            Quit Quiz
+          </button>
+          <button id="nextQuizBtn" type="button" class="hidden px-5 py-2.5 rounded-xl bg-n3-600 hover:bg-n3-700 text-white text-sm font-semibold">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <!-- Quiz Result Panel -->
+      <div id="quizResultPanel" class="hidden bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 card-shadow space-y-6 text-center">
+        <div>
+          <div id="quizResultEmoji" class="text-5xl mb-2">🏆</div>
+          <h2 id="quizResultTitle" class="text-2xl font-bold text-slate-900">Great Job!</h2>
+          <p id="quizResultSub" class="text-sm text-slate-500 mt-1"></p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-sm mx-auto">
+          <div class="bg-n3-50 rounded-2xl p-3">
+            <div id="resScore" class="text-xl font-extrabold text-n3-700">0/0</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Score</div>
+          </div>
+          <div class="bg-sky-50 rounded-2xl p-3">
+            <div id="resAccuracy" class="text-xl font-extrabold text-sky-700">0%</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Accuracy</div>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-3">
+            <div id="resBest" class="text-xl font-extrabold text-amber-700">0%</div>
+            <div class="text-[11px] font-semibold text-slate-500 mt-0.5">Best</div>
+          </div>
+        </div>
+
+        <div id="quizMissedSection" class="hidden text-left space-y-2 border-t border-slate-100 pt-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-rose-600">Review Missed Words</h3>
+          <div id="quizMissedList" class="space-y-2 max-h-60 overflow-y-auto"></div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="retakeQuizBtn" type="button" class="px-5 py-2.5 rounded-xl bg-n3-600 hover:bg-n3-700 text-white text-sm font-semibold">
+            Take Another Quiz
+          </button>
+          <button id="quizToExploreBtn" type="button" class="px-5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-semibold">
+            Back to Explore
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 4: PROGRESS & CUSTOM ==================== -->
+    <section id="view-progress" class="view-section hidden space-y-6">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Total Words</div>
+          <div id="statTotal" class="text-2xl font-extrabold text-slate-900 mt-1">0</div>
+          <div id="statBreakdown" class="text-xs text-slate-500 mt-0.5">Part 1 &amp; Part 2</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
+          <div class="text-xs font-bold uppercase tracking-wider text-n3-600">Learned</div>
+          <div id="statLearned" class="text-2xl font-extrabold text-n3-700 mt-1">0</div>
+          <div id="statLearnedPct" class="text-xs text-slate-500 mt-0.5">0% mastered</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-600">Bookmarked</div>
+          <div id="statBookmarked" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
+          <div class="text-xs text-slate-500 mt-0.5">Saved for review</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 card-shadow">
+          <div class="text-xs font-bold uppercase tracking-wider text-sky-600">Best Quiz</div>
+          <div id="statBestQuiz" class="text-2xl font-extrabold text-sky-700 mt-1">—</div>
+          <div id="statQuizCount" class="text-xs text-slate-500 mt-0.5">0 quizzes taken</div>
+        </div>
+      </div>
+
+      <!-- Chart + Add Custom Word -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 card-shadow flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Mastery by Unit</h3>
+            <span class="text-xs text-slate-400">Learned vs Remaining</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="unitProgressChart"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Add Custom Word from Your PDF</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Add extra words from the 2,400 book to study alongside the built-in units.</p>
+          </div>
+          <form id="customWordForm" class="space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="cwPart" class="text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50">
+                <option value="1">Part 1</option>
+                <option value="2">Part 2</option>
+              </select>
+              <input id="cwUnit" type="number" min="1" max="54" value="1" placeholder="Unit #"
+                class="text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50" required />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="cwJp" type="text" placeholder="Japanese (e.g. 練習)" required
+                class="text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-jp" />
+              <input id="cwReading" type="text" placeholder="Reading (e.g. れんしゅう)" required
+                class="text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-jp" />
+            </div>
+            <input id="cwMm" type="text" placeholder="Myanmar meaning (မြန်မာအဓိပ္ပာယ်)" required
+              class="w-full text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-mm" />
+            <input id="cwEn" type="text" placeholder="English meaning" required
+              class="w-full text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50" />
+            <input id="cwExJp" type="text" placeholder="Example sentence JP (optional)"
+              class="w-full text-xs py-2 px-2.5 rounded-lg border border-slate-200 bg-slate-50 font-jp" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-n3-600 hover:bg-n3-700 text-white text-xs font-bold transition">
+              + Add Word to Deck
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Data Management & Bookmarks -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Bookmarked Words</h3>
+          <div id="bookmarkedList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto"></div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 card-shadow space-y-3 flex flex-col justify-between">
+          <div class="space-y-2">
+            <h3 class="text-sm font-bold text-slate-900">Backup &amp; Manage Data</h3>
+            <p class="text-xs text-slate-500">Export your learned progress, bookmarks, and custom words as JSON.</p>
+          </div>
+          <div class="space-y-2">
+            <button id="exportDataBtn" type="button" class="w-full py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+              Export Progress (JSON)
+            </button>
+            <label class="block w-full py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold text-center cursor-pointer transition">
+              Import Progress (JSON)
+              <input id="importDataInput" type="file" accept=".json,application/json" class="hidden" />
+            </label>
+            <button id="openResetModalBtn" type="button" class="w-full py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition">
+              Reset Progress
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>JLPT N3 Speed Master <strong class="text-slate-700">Standard 2400</strong> — Japanese · Myanmar · English Study Companion</div>
+      <div>Data transcribed from your uploaded Part 1 &amp; Part 2 PDFs</div>
+    </div>
+  </footer>
+
+  <!-- In-Page Confirmation Modal -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-sm w-full p-6 shadow-xl space-y-4">
+      <h3 class="text-base font-bold text-slate-900">Reset all study progress?</h3>
+      <p class="text-sm text-slate-600">This will clear your learned checkmarks, bookmarks, quiz history, and custom words saved in this browser.</p>
+      <div class="flex justify-end gap-2">
+        <button id="cancelResetBtn" type="button" class="px-4 py-2 rounded-xl border border-slate-200 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-sm font-semibold text-white">
+          Yes, Reset
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // UNIT METADATA (Transcribed from attached N3 Standard 2400 PDFs TOC)
+    // =========================================================================
+    const UNITS = [
+      // Part 1: テーマ別で覚えよう、基本の言葉
+      { part: 1, unit: 1, jp: '時間・時', reading: 'じかん・とき', mm: 'အချိန်၊ ကြာချိန်', en: 'Time' },
+      { part: 1, unit: 2, jp: '家族', reading: 'かぞく', mm: 'မိသားစု', en: 'Family' },
+      { part: 1, unit: 3, jp: '人', reading: 'ひと', mm: 'လူ', en: 'People' },
+      { part: 1, unit: 6, jp: '食べ物・料理', reading: 'たべもの・りょうり', mm: 'စားစရာ၊ ဟင်းလျာ', en: 'Food & Cooking' },
+      { part: 1, unit: 9, jp: '交通・移動', reading: 'こうつう・いどう', mm: 'ပို့ဆောင်ဆက်သွယ်ရေး၊ သွားလာခြင်း', en: 'Transportation' },
+      { part: 1, unit: 13, jp: 'お金', reading: 'おかね', mm: 'ပိုက်ဆံ', en: 'Money' },
+      { part: 1, unit: 20, jp: '健康・病気', reading: 'けんこう・びょうき', mm: 'ကျန်းမာရေး၊ ဆေးကုသခြင်း', en: 'Health & Illness' },
+      { part: 1, unit: 23, jp: '仕事・作業', reading: 'しごと・さぎょう', mm: 'အလုပ်၊ လုပ်ငန်း', en: 'Work & Tasks' },
+      { part: 1, unit: 28, jp: '学校・教育', reading: 'がっこう・きょういく', mm: 'ကျောင်း၊ ပညာရေး', en: 'School & Education' },
+      { part: 1, unit: 44, jp: '気持ち・心の状態①', reading: 'きもち・こころのじょうたい①', mm: 'စိတ်ခံစားချက်၊ စိတ်နှလုံးအခြေအနေ①', en: 'Feelings & Emotions' },
+      { part: 1, unit: 52, jp: 'パソコン・ネット', reading: 'ぱそこん・ねっと', mm: 'ကွန်ပျူတာ၊ အင်တာနက်', en: 'PC & Internet' },
+      // Part 2: コツコツ覚えよう、基本の言葉
+      { part: 2, unit: 1, jp: 'こそあ', reading: 'こ・そ・あ', mm: 'Ko-So-A အညွှန်းစကားလုံးများ', en: 'Ko-So-A Words' },
+      { part: 2, unit: 2, jp: '「何」を含む表現', reading: '「なに」をふくむひょうげん', mm: '「ဘာ၊ ဘယ်」ပါဝင်သော အသုံးအနှုန်းများ', en: 'Expressions w/ Nani' },
+      { part: 2, unit: 3, jp: '否定表現', reading: 'ひていひょうげん', mm: 'အငြင်းအသုံးအနှုန်းများ', en: 'Negative Expressions' },
+      { part: 2, unit: 11, jp: '敬語', reading: 'けいご', mm: 'ယဉ်ကျေးသည့်အသုံးအနှုန်းများ', en: 'Honorifics (Keigo)' },
+      { part: 2, unit: 13, jp: '動詞①', reading: 'どうし①', mm: 'ကြိယာများ①', en: 'Verbs ①' },
+      { part: 2, unit: 14, jp: '動詞②（～する）', reading: 'どうし②', mm: 'ကြိယာများ② (~suru)', en: 'Verbs ② (~suru)' },
+      { part: 2, unit: 16, jp: '形容詞', reading: 'けいようし', mm: 'နာမဝိသေသနများ', en: 'Adjectives' },
+      { part: 2, unit: 17, jp: '副詞', reading: 'ふくし', mm: 'ကြိယာဝိသေသနများ', en: 'Adverbs' },
+      { part: 2, unit: 18, jp: '接続詞', reading: 'せつぞくし', mm: 'သမ္ဗန္ဓများ၊ စကားဆက်များ', en: 'Conjunctions' },
+      { part: 2, unit: 19, jp: 'ぎおん語・ぎたい語', reading: 'ぎおんご・ぎたいご', mm: 'မြည်သံစွဲ၊ အမူအရာပြစကားလုံး', en: 'Onomatopoeia' },
+      { part: 2, unit: 20, jp: 'カタカナ語', reading: 'かたかなご', mm: 'ခတခနစကားလုံးများ', en: 'Katakana Words' },
+    ];
+
+    // =========================================================================
+    // VOCABULARY DATA (Transcribed from attached Part 1 & Part 2 PDFs)
+    // =========================================================================
+    const BASE_WORDS = [
+      // --- PART 1 · UNIT 1: 時間・時 ---
+      { id:'p1u1_1', part:1, unit:1, jp:'昨日', reading:'さくじつ', mm:'မနေ့က', en:'yesterday (formal)', pos:'Noun', exJp:'昨日は大変失礼いたしました。', exMm:'မနေ့က တကယ့်ကိုတောင်းပန်ပါတယ်။', exEn:'I am terribly sorry for what happened yesterday.' },
+      { id:'p1u1_2', part:1, unit:1, jp:'一昨日', reading:'いっさくじつ', mm:'တနေ့က', en:'day before yesterday (formal)', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u1_3', part:1, unit:1, jp:'昨年', reading:'さくねん', mm:'မနှစ်က', en:'last year (formal)', pos:'Noun', exJp:'昨年の春に入社しました。', exMm:'မနှစ်ကနွေဦးမှာ အလုပ်ဝင်ခဲ့ပါတယ်။', exEn:'I joined the company in the spring of last year.' },
+      { id:'p1u1_4', part:1, unit:1, jp:'しあさって', reading:'しあさって', mm:'ဖိန်းနွှဲခါ', en:'two days after tomorrow', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u1_5', part:1, unit:1, jp:'先々週', reading:'せんせんしゅう', mm:'လွန်ခဲ့တဲ့အပတ်', en:'the week before last', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u1_6', part:1, unit:1, jp:'先日', reading:'せんじつ', mm:'လွန်ခဲ့တဲ့နေ့', en:'the other day', pos:'Noun', exJp:'先日はお忙しい中、ありがとうございました。', exMm:'လွန်ခဲ့တဲ့နေ့က အလုပ်ရှုပ်နေတဲ့ကြားက အချိန်ပေးလို့ ကျေးဇူးတင်ပါတယ်။', exEn:'Thank you for your time the other day despite being busy.' },
+      { id:'p1u1_7', part:1, unit:1, jp:'当日', reading:'とうじつ', mm:'အဲ့နေ့', en:'that very day', pos:'Noun', exJp:'当日はチケットを忘れないようにしてください。', exMm:'အဲ့နေ့လက်မှတ်ကို မမေ့ခဲ့ပါနဲ့။', exEn:'Please do not forget your ticket on that day.' },
+      { id:'p1u1_8', part:1, unit:1, jp:'翌日', reading:'よくじつ', mm:'နောက်တစ်နေ့', en:'the next day', pos:'Noun', exJp:'試験の翌日には解答が発表されました。', exMm:'စာမေးပွဲပြီးနောက်တစ်နေ့မှာ အဖြေတွေကိုကြေညာခဲ့ပါတယ်။', exEn:'The answers were announced the day after the exam.' },
+      { id:'p1u1_9', part:1, unit:1, jp:'近いうちに', reading:'ちかいうちに', mm:'သိပ်မကြာခင်အတွင်းမှာ', en:'before long, soon', pos:'Phrase', exJp:'また近いうちに会いましょう。', exMm:'သိပ်မကြာခင်အတွင်းမှာ တွေ့ကြရအောင်။', exEn:'Let us meet again soon.' },
+      { id:'p1u1_10', part:1, unit:1, jp:'後日', reading:'ごじつ', mm:'နောက်တစ်နေ့', en:'at a later date', pos:'Noun', exJp:'後日、サンプルをお送りします。', exMm:'နောက်တစ်နေ့ နမူနာပို့လိုက်ပါမယ်။', exEn:'I will send you a sample at a later date.' },
+      { id:'p1u1_11', part:1, unit:1, jp:'今後', reading:'こんご', mm:'ဒီနောက်ပိုင်း', en:'from now on, in the future', pos:'Noun', exJp:'このカードは今後、使えなくなるそうです。', exMm:'ဒီကတ်က ဒီနောက်ပိုင်း သုံးလို့မရတော့ဘူးတဲ့။', exEn:'I heard this card will no longer be usable from now on.' },
+      { id:'p1u1_12', part:1, unit:1, jp:'当時', reading:'とうじ', mm:'အဲ့အချိန်၊ ထိုအချိန်', en:'at that time', pos:'Noun', exJp:'学校に通っていた当時、駅前にはお店が少ししかありませんでした。', exMm:'ကျောင်းတက်တဲ့အချိန်တုန်းက ဘူတာရှေ့မှာ ဆိုင်နည်းနည်းလေးကလွဲပြီး မရှိဘူး။', exEn:'At the time I attended school, there were only a few shops in front of the station.' },
+      { id:'p1u1_13', part:1, unit:1, jp:'以前', reading:'いぜん', mm:'အရင်က', en:'before, previously', pos:'Noun', exJp:'以前はどこで働いていたんですか。', exMm:'အရင်က ဘယ်မှာအလုပ်လုပ်ခဲ့လဲ။', exEn:'Where did you work before?' },
+      { id:'p1u1_14', part:1, unit:1, jp:'以後', reading:'いご', mm:'နောက်', en:'after this, from now on', pos:'Noun', exJp:'今後は気をつけます。', exMm:'နောက်ကို သတိထားပါ့မယ်။', exEn:'I will be careful from now on.' },
+      { id:'p1u1_15', part:1, unit:1, jp:'以来', reading:'いらい', mm:'ကတည်းက', en:'since then', pos:'Noun', exJp:'ここに来るのは大学を卒業して以来です。', exMm:'ဒီနေရာကိုလာတာက တက္ကသိုလ်ဘွဲ့ရပြီးကတည်းကဖြစ်ပါတယ်။', exEn:'This is my first time coming here since graduating from university.' },
+      { id:'p1u1_16', part:1, unit:1, jp:'延期（する）', reading:'えんき（する）', mm:'ရွှေ့ဆိုင်းခြင်း（သည်）', en:'postponement, to postpone', pos:'Verb/Noun', exJp:'明日のハイキングは延期になりました。', exMm:'မနက်ဖြန်တောင်တက်ခရီးကို ရွှေ့ဆိုင်းလိုက်ပါတယ်။', exEn:'Tomorrow’s hike has been postponed.' },
+
+      // --- PART 1 · UNIT 2: 家族 ---
+      { id:'p1u2_1', part:1, unit:2, jp:'夫婦', reading:'ふうふ', mm:'လင်မယား', en:'married couple', pos:'Noun', exJp:'夫婦で山に登ることもあるんですか。', exMm:'လင်မယားနှစ်ယောက်တည်း တောင်တက်တာမျိုးရောရှိလား။', exEn:'Do you sometimes climb mountains as a couple?' },
+      { id:'p1u2_2', part:1, unit:2, jp:'姉妹', reading:'しまい', mm:'ညီအစ်မ', en:'sisters', pos:'Noun', exJp:'三人姉妹', exMm:'ညီအစ်မသုံးယောက်', exEn:'three sisters' },
+      { id:'p1u2_3', part:1, unit:2, jp:'兄弟', reading:'きょうだい', mm:'ညီအစ်ကို', en:'siblings, brothers', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_4', part:1, unit:2, jp:'主人', reading:'しゅじん', mm:'အိမ်ရှင်၊ ခင်ပွန်း', en:'husband (humble)', pos:'Noun', exJp:'いつも主人がお世話になっています。', exMm:'အမြဲတမ်းခင်ပွန်းကို ကူညီစောင့်ရှောက်ပေးလို့ ကျေးဇူးတင်ပါတယ်။', exEn:'Thank you for always looking after my husband.' },
+      { id:'p1u2_5', part:1, unit:2, jp:'長男', reading:'ちょうなん', mm:'သားအကြီးဆုံး', en:'eldest son', pos:'Noun', exJp:'あそこの家は、長男より次男のほうがしっかりしている。', exMm:'အဲ့အိမ်က သားအကြီးဆုံးထက် ဒုတိယသားကပိုပြီးတည်ကြည်တယ်။', exEn:'In that family, the second son is more dependable than the eldest.' },
+      { id:'p1u2_6', part:1, unit:2, jp:'次男', reading:'じなん', mm:'ဒုတိယသား', en:'second son', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_7', part:1, unit:2, jp:'長女', reading:'ちょうじょ', mm:'သမီးအကြီးဆုံး', en:'eldest daughter', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_8', part:1, unit:2, jp:'いとこ', reading:'いとこ', mm:'တစ်ဝမ်းကွဲ', en:'cousin', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_9', part:1, unit:2, jp:'姪', reading:'めい', mm:'တူမ', en:'niece', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_10', part:1, unit:2, jp:'甥', reading:'おい', mm:'တူ', en:'nephew', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_11', part:1, unit:2, jp:'親せき', reading:'しんせき', mm:'ဆွေမျိုး', en:'relative', pos:'Noun', exJp:'毎年正月は、親せきの家を訪ねます。', exMm:'နှစ်စဉ်နှစ်သစ်ကူးမှာ ဆွေမျိုးတွေအိမ်ကို သွားလည်လေ့ရှိတယ်။', exEn:'Every New Year, I visit my relatives’ house.' },
+      { id:'p1u2_12', part:1, unit:2, jp:'孫', reading:'まご', mm:'မြေး', en:'grandchild', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u2_13', part:1, unit:2, jp:'子孫', reading:'しそん', mm:'သားစဉ်မြေးဆက်', en:'descendant', pos:'Noun', exJp:'彼はそんな偉い人の子孫なんですか。', exMm:'သူက အဲ့လောက်ကြီးမြတ်တဲ့သူရဲ့ သားစဉ်မြေးဆက်လား။', exEn:'Is he a descendant of such a great person?' },
+
+      // --- PART 1 · UNIT 3: 人 ---
+      { id:'p1u3_1', part:1, unit:3, jp:'赤ん坊', reading:'あかんぼう', mm:'မွေးစကလေး', en:'baby, infant', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u3_2', part:1, unit:3, jp:'少年', reading:'しょうねん', mm:'လူငယ်', en:'boy', pos:'Noun', exJp:'私も少年の頃は、いろいろ夢や希望を持っていました。', exMm:'ကျွန်တော်လည်း လူငယ်ဘဝတုန်းက အမျိုးမျိုးသောအိပ်မက်တွေနဲ့ မျှော်လင့်ချက်တွေရှိခဲ့တယ်။', exEn:'When I was a boy, I also had various dreams and hopes.' },
+      { id:'p1u3_3', part:1, unit:3, jp:'少女', reading:'しょうじょ', mm:'မိန်းမငယ်', en:'girl', pos:'Noun', exJp:'10歳くらいの少女が、ひとりで道に座っていました。', exMm:'၁၀နှစ်အရွယ်လောက်မိန်းမငယ်လေးက တစ်ယောက်တည်းလမ်းမှာထိုင်နေခဲ့တယ်။', exEn:'A girl around 10 years old was sitting alone on the road.' },
+      { id:'p1u3_4', part:1, unit:3, jp:'青年', reading:'せいねん', mm:'လူငယ်', en:'young man, youth', pos:'Noun', exJp:'10年ぶりに会った彼は、立派な青年になっていました。', exMm:'၁၀နှစ်လောက်မတွေ့တာကြာပြီးတဲ့သူက လေးစားဖွယ်ကောင်းတဲ့လူငယ်ဖြစ်နေခဲ့တယ်။', exEn:'When I met him after 10 years, he had become a fine young man.' },
+      { id:'p1u3_5', part:1, unit:3, jp:'中年', reading:'ちゅうねん', mm:'အသက်လတ်ပိုင်း', en:'middle age', pos:'Noun', exJp:'客の多くは中年のサラリーマンでした。', exMm:'ဧည့်သည်အများစုက အသက်လတ်ပိုင်းဝန်ထမ်းတွေဖြစ်ခဲ့တယ်။', exEn:'Most of the customers were middle-aged office workers.' },
+      { id:'p1u3_6', part:1, unit:3, jp:'高齢者', reading:'こうれいしゃ', mm:'သက်ကြီးရွယ်အို', en:'elderly person, senior citizen', pos:'Noun', exJp:'高齢者向けのマンション', exMm:'သက်ကြီးရွယ်အိုတွေအတွက် ကွန်ဒိုတိုက်ခန်း', exEn:'apartment designed for the elderly' },
+      { id:'p1u3_7', part:1, unit:3, jp:'住民', reading:'じゅうみん', mm:'နေထိုင်တဲ့သူ', en:'resident, inhabitant', pos:'Noun', exJp:'住民の反対が強く、道路計画は中止になった。', exMm:'နေထိုင်တဲ့သူတွေရဲ့ ကန့်ကွက်မှုတွေပြင်းထန်လာပြီး လမ်းစီမံကိန်းက ရပ်တန့်သွားခဲ့တယ်။', exEn:'Due to strong opposition from residents, the road plan was canceled.' },
+      { id:'p1u3_8', part:1, unit:3, jp:'通行人', reading:'つうこうにん', mm:'ဖြတ်သွားတဲ့သူ', en:'passerby', pos:'Noun', exJp:'通行人の男性が見つけて、交番に届けてくれた。', exMm:'အနီးဖြတ်သွားတဲ့အမျိုးသားတစ်ယောက်ကရှာတွေ့ပြီး ရဲကင်းကိုပို့ပေးခဲ့တယ်။', exEn:'A male passerby found it and turned it in to the police box.' },
+      { id:'p1u3_9', part:1, unit:3, jp:'人ごみ', reading:'ひとごみ', mm:'လူအုပ်', en:'crowd of people', pos:'Noun', exJp:'すごい人ごみで、歩くのも大変でした。', exMm:'လူအုပ်ကြီးကအရမ်းများပြီး လမ်းလျှောက်ရတာလည်းပင်ပန်းခဲ့တယ်။', exEn:'It was such a huge crowd that even walking was difficult.' },
+      { id:'p1u3_10', part:1, unit:3, jp:'有名人', reading:'ゆうめいじん', mm:'နာမည်ကြီးသူ', en:'famous person, celebrity', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u3_11', part:1, unit:3, jp:'先祖', reading:'せんぞ', mm:'ဘိုးဘွား', en:'ancestor', pos:'Noun', exJp:'うちの先祖は、もともと東北の方に住んでいたそうです。', exMm:'ကျွန်တော်တို့ရဲ့ ဘိုးဘွားတွေက နဂိုတုန်းက တိုးဟိုကုဘက်မှာ နေထိုင်ခဲ့ကြတဲ့ပုံပဲ။', exEn:'I heard my ancestors originally lived in the Tohoku region.' },
+
+      // --- PART 1 · UNIT 6: 食べ物・料理 ---
+      { id:'p1u6_1', part:1, unit:6, jp:'味見（する）', reading:'あじみ（する）', mm:'မြည်းကြည့်ခြင်း（သည်）', en:'tasting, to taste food', pos:'Verb/Noun', exJp:'ちょっとこれ、味見してくれない？', exMm:'တစ်ဆိတ်လောက် မြည်းကြည့်ပေးမလား။', exEn:'Could you taste this for me?' },
+      { id:'p1u6_2', part:1, unit:6, jp:'味わう', reading:'あじわう', mm:'အရသာခံသည်', en:'to savor, appreciate flavor', pos:'Verb', exJp:'よく味わって食べて。', exMm:'အရသာခံပြီးစားပါ။', exEn:'Eat it and savor the taste.' },
+      { id:'p1u6_3', part:1, unit:6, jp:'食欲', reading:'しょくよく', mm:'စားချင်စိတ်', en:'appetite', pos:'Noun', exJp:'暑さのせいか、最近、あまり食欲がないんです。', exMm:'အပူဒဏ်ကြောင့် အခုတလော သိပ်ပြီးစားချင်စိတ်မဖြစ်နေတာ။', exEn:'Maybe because of the heat, I haven’t had much appetite lately.' },
+      { id:'p1u6_4', part:1, unit:6, jp:'乾杯（する）', reading:'かんぱい（する）', mm:'ကောင်းချီးသြဘာပေးခြင်း（သည်）', en:'toast, cheers', pos:'Verb/Noun', exJp:'さあ、みんなで乾杯しましょう。', exMm:'ကဲ၊ အားလုံးပဲ ကောင်းချီးသြဘာပေးရအောင်။', exEn:'Come on, let’s all make a toast.' },
+      { id:'p1u6_5', part:1, unit:6, jp:'外食（する）', reading:'がいしょく（する）', mm:'အပြင်ထွက်စားခြင်း（သည်）', en:'eating out', pos:'Verb/Noun', exJp:'休みの日はときどき外食します。', exMm:'အားလပ်ရက်မှာတော့ တစ်ခါတလေအပြင်ထွက်စားပါတယ်။', exEn:'On days off, I sometimes eat out.' },
+      { id:'p1u6_6', part:1, unit:6, jp:'自炊（する）', reading:'じすい（する）', mm:'ကိုယ်တိုင်ချက်ပြုတ်ခြင်း（သည်）', en:'cooking for oneself', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u6_7', part:1, unit:6, jp:'おかず', reading:'おかず', mm:'ဟင်း', en:'side dish (with rice)', pos:'Noun', exJp:'おかずが多いから、ご飯はちょっとでいい。', exMm:'ဟင်းတွေကများတာကြောင့် ထမင်းကနည်းနည်းဆိုရပါတယ်။', exEn:'There are lots of side dishes, so just a little rice is fine.' },
+      { id:'p1u6_8', part:1, unit:6, jp:'調味料', reading:'ちょうみりょう', mm:'ဟင်းခတ်အမွှေးအကြိုင်', en:'seasoning, condiment', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u6_9', part:1, unit:6, jp:'腐る', reading:'くさる', mm:'ပုပ်သိုးသည်', en:'to rot, spoil', pos:'Verb', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u6_10', part:1, unit:6, jp:'ゆでる', reading:'ゆでる', mm:'ပြုတ်သည်', en:'to boil (in water)', pos:'Verb', exJp:'卵をゆでる', exMm:'ကြက်ဥကိုပြုတ်သည်။', exEn:'to boil an egg' },
+      { id:'p1u6_11', part:1, unit:6, jp:'炒める', reading:'いためる', mm:'ကြော်သည်', en:'to stir-fry', pos:'Verb', exJp:'まずフライパンでタマネギを炒めて、それから肉を入れます。', exMm:'အရင်ဆုံးကြော်တဲ့ဒယ်အိုးမှာ ကြက်သွန်ကိုကြော်ပြီး ပြီးနောက်အသားကိုထည့်မယ်။', exEn:'First stir-fry the onions in the pan, then add the meat.' },
+      { id:'p1u6_12', part:1, unit:6, jp:'炊く', reading:'たく', mm:'ထမင်းချက်သည်', en:'to cook rice', pos:'Verb', exJp:'', exMm:'', exEn:'' },
+
+      // --- PART 1 · UNIT 9: 交通・移動 ---
+      { id:'p1u9_1', part:1, unit:9, jp:'乗車（する）', reading:'じょうしゃ（する）', mm:'ယာဉ်စီးခြင်း（သည်）', en:'boarding a vehicle', pos:'Verb/Noun', exJp:'乗車券', exMm:'ယာဉ်စီးလက်မှတ်', exEn:'passenger ticket' },
+      { id:'p1u9_2', part:1, unit:9, jp:'乗客', reading:'じょうきゃく', mm:'ခရီးသည်', en:'passenger', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u9_3', part:1, unit:9, jp:'往復（する）', reading:'おうふく（する）', mm:'အသွားအပြန်လုပ်ခြင်း（သည်）', en:'round trip', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u9_4', part:1, unit:9, jp:'片道', reading:'かたみち', mm:'တစ်ကြောင်း（တစ်လမ်း）', en:'one-way trip', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u9_5', part:1, unit:9, jp:'運賃', reading:'うんちん', mm:'ယာဉ်စီးခ', en:'fare', pos:'Noun', exJp:'運賃の値上げ', exMm:'ယာဉ်စီးခဈေးတက်ခြင်း', exEn:'fare increase' },
+      { id:'p1u9_6', part:1, unit:9, jp:'定期券', reading:'ていきけん', mm:'လပေးလက်မှတ်', en:'commuter pass', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u9_7', part:1, unit:9, jp:'発車（する）', reading:'はっしゃ（する）', mm:'စတင်ထွက်ခွာခြင်း（သည်）', en:'departure (train/bus)', pos:'Verb/Noun', exJp:'もうすぐ発車するよ。', exMm:'မကြာခင် စတင်ထွက်ခွာတော့မှာလေ။', exEn:'It is going to depart soon.' },
+      { id:'p1u9_8', part:1, unit:9, jp:'到着（する）', reading:'とうちゃく（する）', mm:'ဆိုက်ရောက်ခြင်း（သည်）', en:'arrival', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u9_9', part:1, unit:9, jp:'終電', reading:'しゅうでん', mm:'နောက်ဆုံးရထား', en:'last train', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u9_10', part:1, unit:9, jp:'優先席', reading:'ゆうせんせき', mm:'ဦးစားပေးထိုင်ခုံ', en:'priority seat', pos:'Noun', exJp:'具合が悪かったら優先席に座ったら？', exMm:'အဆင်မပြေရင် ဦးစားပေးထိုင်ခုံမှာထိုင်လိုက်ရင်ရော။', exEn:'If you feel unwell, why not sit in the priority seat?' },
+      { id:'p1u9_11', part:1, unit:9, jp:'渋滞（する）', reading:'じゅうたい（する）', mm:'ကားပိတ်ခြင်း（သည်）', en:'traffic jam', pos:'Verb/Noun', exJp:'道が渋滞してて、バスが全然動かない。', exMm:'လမ်းကကားပိတ်နေလို့ ဘတ်စ်ကားကလုံးဝမရွေ့ဘူး။', exEn:'There is a traffic jam and the bus is not moving at all.' },
+      { id:'p1u9_12', part:1, unit:9, jp:'横断（する）', reading:'おうだん（する）', mm:'ဖြတ်ကူးခြင်း（သည်）', en:'crossing', pos:'Verb/Noun', exJp:'横断歩道', exMm:'လူကူးမျဉ်းကြား', exEn:'crosswalk' },
+
+      // --- PART 1 · UNIT 13: お金 ---
+      { id:'p1u13_1', part:1, unit:13, jp:'会計（する）', reading:'かいけい（する）', mm:'ငွေစာရင်း', en:'bill, accounting', pos:'Verb/Noun', exJp:'すみません、お会計お願いします。', exMm:'တစ်ဆိတ်လောက် ငွေစာရင်းလေးပေးပါ။', exEn:'Excuse me, check please.' },
+      { id:'p1u13_2', part:1, unit:13, jp:'金額', reading:'きんがく', mm:'ငွေပမာဏ', en:'amount of money', pos:'Noun', exJp:'実際に使った金額を記入してください。', exMm:'လက်တွေ့အသုံးပြုသည့်ငွေပမာဏကို ရေးဖြည့်ပါ။', exEn:'Please write the actual amount spent.' },
+      { id:'p1u13_3', part:1, unit:13, jp:'支払う', reading:'しはらう', mm:'ပေးချေသည်', en:'to pay', pos:'Verb', exJp:'今月末までにお支払いください。', exMm:'ဒီလကုန်မတိုင်ခင်မှာ ပေးချေပါ။', exEn:'Please pay by the end of this month.' },
+      { id:'p1u13_4', part:1, unit:13, jp:'領収書', reading:'りょうしゅうしょ', mm:'ငွေပေးချေထားသောပြေစာ', en:'official receipt', pos:'Noun', exJp:'領収書をもらっておいてください。', exMm:'ငွေပေးချေထားတဲ့ပြေစာတွေကို ယူထားပါ။', exEn:'Please make sure to get a receipt.' },
+      { id:'p1u13_5', part:1, unit:13, jp:'無料', reading:'むりょう', mm:'အခမဲ့', en:'free of charge', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u13_6', part:1, unit:13, jp:'有料', reading:'ゆうりょう', mm:'အခပေး', en:'paid, fee required', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u13_7', part:1, unit:13, jp:'割り勘', reading:'わりかん', mm:'တစ်ဝက်စီပေးချေသည်', en:'splitting the bill', pos:'Noun', exJp:'ここは割り勘にしましょう。', exMm:'ဒီနေရာမှာ တစ်ယောက်တစ်ဝက်စီပေးချေရအောင်။', exEn:'Let’s split the bill here.' },
+      { id:'p1u13_8', part:1, unit:13, jp:'貯金（する）', reading:'ちょきん（する）', mm:'ငွေစုခြင်း', en:'savings, to save money', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u13_9', part:1, unit:13, jp:'口座', reading:'こうざ', mm:'ဘဏ်စာရင်း', en:'bank account', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u13_10', part:1, unit:13, jp:'節約（する）', reading:'せつやく（する）', mm:'ချွေတာခြင်း（သည်）', en:'saving, economizing', pos:'Verb/Noun', exJp:'いろいろ節約しないと。', exMm:'အစစအရာရာ မချွေတာလို့မရဘူး။', exEn:'We have to economize on various things.' },
+      { id:'p1u13_11', part:1, unit:13, jp:'収入', reading:'しゅうにゅう', mm:'ဝင်ငွေ', en:'income', pos:'Noun', exJp:'その分、収入が減った。', exMm:'အဲ့ဒီအတွက် ဝင်ငွေတွေလျော့သွားတယ်။', exEn:'My income decreased by that amount.' },
+      { id:'p1u13_12', part:1, unit:13, jp:'予算', reading:'よさん', mm:'ခန့်မှန်းအသုံးစရိတ်', en:'budget', pos:'Noun', exJp:'予算がないから、1泊しかできない。', exMm:'ခန့်မှန်းအသုံးစရိတ်မရှိတာကြောင့် တစ်ညပဲ နေလို့ရတယ်။', exEn:'Since I have no budget, I can only stay one night.' },
+
+      // --- PART 1 · UNIT 20: 健康・病気 ---
+      { id:'p1u20_1', part:1, unit:20, jp:'健康', reading:'けんこう', mm:'ကျန်းမာရေး', en:'health', pos:'Noun', exJp:'健康のために、駅まで毎日歩いています。', exMm:'ကျန်းမာရေးအတွက် ဘူတာအထိနေ့တိုင်းလမ်းလျှောက်တယ်။', exEn:'For my health, I walk to the station every day.' },
+      { id:'p1u20_2', part:1, unit:20, jp:'症状', reading:'しょうじょう', mm:'ရောဂါလက္ခဏာ', en:'symptom', pos:'Noun', exJp:'薬のおかげで、症状が少し軽くなった気がします。', exMm:'ဆေးကြောင့် ရောဂါလက္ခဏာတွေ အနည်းငယ်သက်သာလာတယ်လို့ခံစားရတယ်။', exEn:'Thanks to the medicine, I feel my symptoms have eased slightly.' },
+      { id:'p1u20_3', part:1, unit:20, jp:'痛む', reading:'いたむ', mm:'နာကျင်သည်', en:'to hurt, ache', pos:'Verb', exJp:'前に治療した歯が、ときどき痛むんです。', exMm:'အရင်ကုသထားတဲ့သွားက တစ်ခါတစ်လေနာကျင်နေတယ်။', exEn:'The tooth I had treated before hurts sometimes.' },
+      { id:'p1u20_4', part:1, unit:20, jp:'頭痛', reading:'ずつう', mm:'ခေါင်းကိုက်ခြင်း', en:'headache', pos:'Noun', exJp:'頭痛がするから、今日はちょっと早めに帰るよ。', exMm:'ခေါင်းကိုက်နေလို့ ဒီနေ့နည်းနည်းစောစောအိမ်ပြန်မယ်လေ။', exEn:'I have a headache, so I’m going home a bit early today.' },
+      { id:'p1u20_5', part:1, unit:20, jp:'けが（する）', reading:'けが（する）', mm:'ဒဏ်ရာ（ရသည်）', en:'injury, to get injured', pos:'Verb/Noun', exJp:'大したけがじゃなくてよかったです。', exMm:'ကြီးကြီးမားမားဒဏ်ရာမဟုတ်လို့ တော်ပါသေးတယ်။', exEn:'I’m glad it wasn’t a serious injury.' },
+      { id:'p1u20_6', part:1, unit:20, jp:'診察（する）', reading:'しんさつ（する）', mm:'ရောဂါစစ်ဆေးခြင်း（သည်）', en:'medical examination', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u20_7', part:1, unit:20, jp:'治療（する）', reading:'ちりょう（する）', mm:'ကုသခြင်း（သည်）', en:'medical treatment', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u20_8', part:1, unit:20, jp:'手術（する）', reading:'しゅじゅつ（する）', mm:'ခွဲစိတ်ခြင်း（သည်）', en:'surgery, operation', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u20_9', part:1, unit:20, jp:'感染（する）', reading:'かんせん（する）', mm:'ကူးစက်ခြင်း（သည်）', en:'infection, to be infected', pos:'Verb/Noun', exJp:'感染を防ぐ', exMm:'ရောဂါကူးစက်ခြင်းကိုကာကွယ်သည်။', exEn:'to prevent infection' },
+      { id:'p1u20_10', part:1, unit:20, jp:'効く', reading:'きく', mm:'အကျိုးအာနိသင်ပြသည်', en:'to be effective (medicine)', pos:'Verb', exJp:'薬が効いてきたみたいです。', exMm:'ဆေးက အကျိုးအာနိသင်ပြလာတဲ့ပုံပဲ။', exEn:'The medicine seems to be working.' },
+
+      // --- PART 1 · UNIT 23: 仕事・作業 ---
+      { id:'p1u23_1', part:1, unit:23, jp:'勤務（する）', reading:'きんむ（する）', mm:'အလုပ်လုပ်ခြင်း（သည်）', en:'work, duty', pos:'Verb/Noun', exJp:'勤務時間は、毎日9時間くらいです。', exMm:'အလုပ်လုပ်ချိန်က နေ့စဉ်၉နာရီကြာလောက်ဖြစ်တယ်။', exEn:'My working hours are about 9 hours a day.' },
+      { id:'p1u23_2', part:1, unit:23, jp:'職場', reading:'しょくば', mm:'အလုပ်နေရာ', en:'workplace', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u23_3', part:1, unit:23, jp:'通勤（する）', reading:'つうきん（する）', mm:'အလုပ်သွားအလုပ်ပြန်（လုပ်သည်）', en:'commuting to work', pos:'Verb/Noun', exJp:'毎朝、通勤にどれくらい時間がかかりますか。', exMm:'မနက်တိုင်းအလုပ်သွားအလုပ်ပြန် ဘယ်လောက်လောက်အချိန်ကုန်လဲ။', exEn:'How long does your commute take every morning?' },
+      { id:'p1u23_4', part:1, unit:23, jp:'打ち合わせ（る）', reading:'うちあわせ（る）', mm:'အစည်းအဝေး', en:'meeting, arrangement', pos:'Verb/Noun', exJp:'担当者を集めて、一度打ち合わせをしましょう。', exMm:'တာဝန်ခံတွေစုစည်းပြီး အစည်းအဝေးတစ်ကြိမ်လောက်လုပ်ရအောင်။', exEn:'Let’s gather the people in charge and have a meeting.' },
+      { id:'p1u23_5', part:1, unit:23, jp:'休憩（する）', reading:'きゅうけい（する）', mm:'အနားယူခြင်း（သည်）', en:'rest, break', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u23_6', part:1, unit:23, jp:'仕上げる', reading:'しあげる', mm:'အပြီးသတ်သည်', en:'to finish up', pos:'Verb', exJp:'早くその仕事を仕上げて、こっちを手伝ってよ。', exMm:'မြန်မြန်အလုပ်တွေကို အပြီးသတ်ပြီး ဒီဘက်ကိုလာကူပေးလေ။', exEn:'Finish that job quickly and come help me here.' },
+      { id:'p1u23_7', part:1, unit:23, jp:'管理（する）', reading:'かんり（する）', mm:'စီမံခန့်ခွဲခြင်း（သည်）', en:'management, control', pos:'Verb/Noun', exJp:'この公園は、市が管理しています。', exMm:'ဒီပန်းခြံက မြို့ကစီမံခန့်ခွဲလျက်ရှိပါတယ်။', exEn:'This park is managed by the city.' },
+      { id:'p1u23_8', part:1, unit:23, jp:'徹夜（する）', reading:'てつや（する）', mm:'ညမအိပ်ပဲအလုပ်လုပ်ခြင်း（သည်）', en:'staying up all night', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u23_9', part:1, unit:23, jp:'転勤（する）', reading:'てんきん（する）', mm:'အလုပ်ပြောင်းခြင်း（သည်）', en:'job transfer', pos:'Verb/Noun', exJp:'地方に転勤する', exMm:'နယ်ကို အလုပ်ပြောင်းသည်။', exEn:'to be transferred to the provinces' },
+
+      // --- PART 1 · UNIT 28: 学校・教育 ---
+      { id:'p1u28_1', part:1, unit:28, jp:'学習（する）', reading:'がくしゅう（する）', mm:'လေ့လာကျက်မှတ်ခြင်း（သည်）', en:'study, learning', pos:'Verb/Noun', exJp:'この本は漢字の学習にも役立ちますよ。', exMm:'ဒီစာအုပ်က ခန်းဂျီးလေ့လာကျက်မှတ်ဖို့အတွက်လည်း အသုံးဝင်တယ်လေ။', exEn:'This book is also useful for studying kanji.' },
+      { id:'p1u28_2', part:1, unit:28, jp:'指導（する）', reading:'しどう（する）', mm:'လမ်းညွှန်ပြသခြင်း（သည်）', en:'guidance, coaching', pos:'Verb/Noun', exJp:'一度、プロに指導してもらいたい。', exMm:'တစ်ခါလောက် ကျွမ်းကျင်ပညာရှင်ထံမှ လမ်းညွှန်ပြသတာလိုချင်တယ်။', exEn:'I would like to be coached by a professional once.' },
+      { id:'p1u28_3', part:1, unit:28, jp:'知識', reading:'ちしき', mm:'ဗဟုသုတ', en:'knowledge', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u28_4', part:1, unit:28, jp:'進学（する）', reading:'しんがく（する）', mm:'ကျောင်းဆက်တက်ခြင်း（သည်）', en:'advancing to higher education', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u28_5', part:1, unit:28, jp:'受験（する）', reading:'じゅけん（する）', mm:'စာမေးပွဲဖြေခြင်း（သည်）', en:'taking an entrance exam', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u28_6', part:1, unit:28, jp:'科目', reading:'かもく', mm:'ဘာသာရပ်', en:'school subject', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u28_7', part:1, unit:28, jp:'時間割', reading:'じかんわり', mm:'အချိန်ဇယား', en:'class timetable', pos:'Noun', exJp:'新学期の時間割が発表されました。', exMm:'ပညာသင်နှစ်အသစ်ရဲ့ အချိန်ဇယားကို ပြောကြားခဲ့ပါတယ်။', exEn:'The timetable for the new semester was announced.' },
+      { id:'p1u28_8', part:1, unit:28, jp:'自習（する）', reading:'じしゅう（する）', mm:'ကိုယ်တိုင်လေ့လာခြင်း（သည်）', en:'self-study', pos:'Verb/Noun', exJp:'図書室で自習していました。', exMm:'စာကြည့်တိုက်မှာကိုယ်တိုင်လေ့လာခြင်းကိုပြုလုပ်နေခဲ့ပါတယ်။', exEn:'I was doing self-study in the library.' },
+
+      // --- PART 1 · UNIT 44: 気持ち・心の状態① ---
+      { id:'p1u44_1', part:1, unit:44, jp:'希望（する）', reading:'きぼう（する）', mm:'ဆန္ဒရှိခြင်း（သည်）', en:'hope, wish', pos:'Verb/Noun', exJp:'希望する大学に入ることができました。', exMm:'ဆန္ဒရှိတဲ့တက္ကသိုလ်ကိုဝင်ခွင့်ရခဲ့တယ်။', exEn:'I was able to enter the university I hoped for.' },
+      { id:'p1u44_2', part:1, unit:44, jp:'期待（する）', reading:'きたい（する）', mm:'မျှော်လင့်ခြင်း（သည်）', en:'expectation', pos:'Verb/Noun', exJp:'期待していたほど、おいしくなかった。', exMm:'မျှော်လင့်ထားခဲ့သလောက်အရသာမရှိခဲ့ဘူး။', exEn:'It wasn’t as delicious as I had expected.' },
+      { id:'p1u44_3', part:1, unit:44, jp:'感動（する）', reading:'かんどう（する）', mm:'စိတ်လှုပ်ရှားခြင်း၊ ရင်ခုန်ခြင်း（သည်）', en:'being deeply moved', pos:'Verb/Noun', exJp:'彼女の歌を聴いて、とても感動しました。', exMm:'သူမရဲ့သီချင်းကိုနားထောင်ပြီး အရမ်းစိတ်လှုပ်ရှားခဲ့တယ်။', exEn:'I was deeply moved listening to her song.' },
+      { id:'p1u44_4', part:1, unit:44, jp:'緊張（する）', reading:'きんちょう（する）', mm:'စိတ်လှုပ်ရှားရင်တုန်ခြင်း（သည်）', en:'nervousness, tension', pos:'Verb/Noun', exJp:'人前で話すのは苦手で、いつも緊張します。', exMm:'လူတွေရှေ့မှာစကားပြောတာ ညံ့လို့ အမြဲတမ်းရင်တုန်တယ်။', exEn:'I am bad at speaking in front of people and always get nervous.' },
+      { id:'p1u44_5', part:1, unit:44, jp:'落ち着く', reading:'おちつく', mm:'စိတ်အေးအေးထားသည်', en:'to calm down', pos:'Verb', exJp:'落ち着いてゆっくり話してください。', exMm:'စိတ်အေးအေးထားပြီး ဖြည်းဖြည်းချင်းပြောပါ။', exEn:'Please calm down and speak slowly.' },
+      { id:'p1u44_6', part:1, unit:44, jp:'自信', reading:'じしん', mm:'ယုံကြည်မှု', en:'self-confidence', pos:'Noun', exJp:'味には自信があります。', exMm:'အရသာမှာ ယုံကြည်မှုရှိတယ်။', exEn:'I am confident about the taste.' },
+      { id:'p1u44_7', part:1, unit:44, jp:'勇気', reading:'ゆうき', mm:'သတ္တိ', en:'courage', pos:'Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u44_8', part:1, unit:44, jp:'夢中（な）', reading:'むちゅう（な）', mm:'အရူးအမူးဖြစ်（သော）', en:'absorbed in, crazy about', pos:'Na-Adj', exJp:'うちの子は今、サッカーに夢中なんです。', exMm:'အိမ်ကကလေးက အခုဘောလုံးကို အရူးအမူးဖြစ်နေတယ်။', exEn:'My child is crazy about soccer right now.' },
+      { id:'p1u44_9', part:1, unit:44, jp:'懐かしい', reading:'なつかしい', mm:'လွမ်းစရာကောင်းသော', en:'nostalgic', pos:'I-Adj', exJp:'この曲、懐かしい。昔よく聴いた。', exMm:'ဒီသီချင်းက လွမ်းစရာကောင်းလိုက်တာ။ အရင်တုန်းက မကြာခဏကြားခဲ့ရတယ်။', exEn:'This song is nostalgic. I used to listen to it often.' },
+      { id:'p1u44_10', part:1, unit:44, jp:'あきらめる', reading:'あきらめる', mm:'လက်လျှော့သည်', en:'to give up', pos:'Verb', exJp:'最後まであきらめないで、よく頑張ったよ。', exMm:'နောက်ဆုံးအထိ လက်မလျှော့ပဲ သေချာကြိုးစားခဲ့တယ်။', exEn:'You didn’t give up until the end and tried really hard.' },
+
+      // --- PART 1 · UNIT 52: パソコン・ネット ---
+      { id:'p1u52_1', part:1, unit:52, jp:'入力（する）', reading:'にゅうりょく（する）', mm:'ဖြည့်သွင်းခြင်း（သည်）', en:'input, to enter data', pos:'Verb/Noun', exJp:'パスワードを入力してください。', exMm:'လျှို့ဝှက်နံပါတ်ကိုဖြည့်သွင်းပါ။', exEn:'Please enter your password.' },
+      { id:'p1u52_2', part:1, unit:52, jp:'クリック（する）', reading:'くりっく（する）', mm:'နှိပ်ခြင်း（သည်）', en:'click', pos:'Verb/Noun', exJp:'ここをクリックすると、ページが開くはずです。', exMm:'ဒီနေရာကို နှိပ်ရင် စာမျက်နှာပွင့်သွားမှာသေချာတယ်။', exEn:'If you click here, the page should open.' },
+      { id:'p1u52_3', part:1, unit:52, jp:'再起動（する）', reading:'さいきどう（する）', mm:'ပြန်လည်စတင်ခြင်း（သည်）', en:'restart, reboot', pos:'Verb/Noun', exJp:'一度再起動してみたらどうですか。', exMm:'နောက်တစ်ကြိမ်ပြန်လည်စတင်တာကိုလုပ်ကြည့်ရင်ဘယ်လိုလဲ။', exEn:'How about trying to restart it once?' },
+      { id:'p1u52_4', part:1, unit:52, jp:'上書き（する）', reading:'うわがき（する）', mm:'ဖိုင်အသစ်ထည့်ခြင်းဖြင့် ဖိုင်အဟောင်းများဖျက်ခြင်း（သည်）', en:'overwrite', pos:'Verb/Noun', exJp:'間違って上書き保存しちゃった。', exMm:'မှားပြီး ဖိုင်အသစ်တွေထည့်သွင်းရင်း ဖိုင်အဟောင်းတွေကိုဖျက်လိုက်မိသွားတယ်။', exEn:'I accidentally overwrote and saved the file.' },
+      { id:'p1u52_5', part:1, unit:52, jp:'検索（する）', reading:'けんさく（する）', mm:'ရှာဖွေခြင်း（သည်）', en:'search', pos:'Verb/Noun', exJp:'お店の名前で検索してみたけど、見つからなかった。', exMm:'ဒီဆိုင်နာမည်ဖြင့် ရှာဖွေကြည့်ခဲ့ပေမယ့် မတွေ့ခဲ့ဘူး။', exEn:'I tried searching by the shop’s name, but couldn’t find it.' },
+      { id:'p1u52_6', part:1, unit:52, jp:'送信（する）', reading:'そうしん（する）', mm:'ပေးပို့ခြင်း（သည်）', en:'send, transmit', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u52_7', part:1, unit:52, jp:'受信（する）', reading:'じゅしん（する）', mm:'လက်ခံရရှိခြင်း（သည်）', en:'receive', pos:'Verb/Noun', exJp:'', exMm:'', exEn:'' },
+      { id:'p1u52_8', part:1, unit:52, jp:'転送（する）', reading:'てんそう（する）', mm:'လွှဲပြောင်းပေးပို့ခြင်း（သည်）', en:'forward (email)', pos:'Verb/Noun', exJp:'そのメール、私にも転送してもらえますか。', exMm:'အဲ့မေးလ်ကို ကျွန်တော့်ဆီကိုရော လွှဲပြောင်းပေးပို့ပေးလို့ရမလား။', exEn:'Could you forward that email to me too?' },
+
+      // --- PART 2 · UNIT 1: こそあ ---
+      { id:'p2u1_1', part:2, unit:1, jp:'これら', reading:'これら', mm:'ဒီဟာတွေ', en:'these', pos:'Pronoun', exJp:'これらは何でできているんですか。— 鉄です。', exMm:'ဒီဟာတွေက ဘာနဲ့ပြုလုပ်ထားတာလဲ။ — သံဖြစ်ပါတယ်။', exEn:'What are these made of? — Iron.' },
+      { id:'p2u1_2', part:2, unit:1, jp:'それら、あれら', reading:'それら、あれら', mm:'ထိုဟာတွေ၊ အဲ့ဟာတွေ', en:'those', pos:'Pronoun', exJp:'', exMm:'', exEn:'' },
+      { id:'p2u1_3', part:2, unit:1, jp:'こんなに', reading:'こんなに', mm:'ဒီလောက်', en:'so, like this', pos:'Adverb', exJp:'こんなにおいしいピザは食べたことがない。', exMm:'ဒီလောက်အရသာရှိတဲ့ပီဇာ မစားဖူးဘူး။', exEn:'I have never eaten pizza this delicious.' },
+      { id:'p2u1_4', part:2, unit:1, jp:'そんなに', reading:'そんなに', mm:'အဲ့ဒီလောက်', en:'so much, that much', pos:'Adverb', exJp:'まじめにやってるんだから、そんなに笑わないでよ。', exMm:'ကြိုးကြိုးစားစားလုပ်နေတာကြောင့် အဲ့ဒီလောက်မရယ်ပါနဲ့။', exEn:'I’m doing this seriously, so don’t laugh like that.' },
+      { id:'p2u1_5', part:2, unit:1, jp:'この頃', reading:'このごろ', mm:'ဒီတလော', en:'these days, recently', pos:'Noun', exJp:'のら猫ですか？この頃は見なくなりました。', exMm:'လမ်းဘေးကကြောင်လား။ ဒီတလောမတွေ့ရတော့ဘူးနော်။', exEn:'Stray cats? I haven’t seen them lately.' },
+      { id:'p2u1_6', part:2, unit:1, jp:'このまま', reading:'このまま', mm:'ဒီအတိုင်း', en:'as it is (this way)', pos:'Phrase', exJp:'このままだと、負けてしまう。', exMm:'ဒီအတိုင်းဆိုရင် ရှုံးသွားလိမ့်မယ်။', exEn:'If we continue like this, we will lose.' },
+      { id:'p2u1_7', part:2, unit:1, jp:'そのまま', reading:'そのまま', mm:'အဲ့ဒီအတိုင်း', en:'just as it is', pos:'Phrase', exJp:'食器はそのままにしておいてください。', exMm:'ပန်းကန်ခွက်ယောက်တွေကို အဲ့ဒီအတိုင်းထားထားပါ။', exEn:'Please leave the dishes as they are.' },
+
+      // --- PART 2 · UNIT 2: 「何」を含む表現 ---
+      { id:'p2u2_1', part:2, unit:2, jp:'何か', reading:'なにか', mm:'တစ်စုံတစ်ခု', en:'something', pos:'Pronoun', exJp:'何か欲しいもの、ある？', exMm:'တစ်ခုခုလိုချင်တာများရှိလား။', exEn:'Is there anything you want?' },
+      { id:'p2u2_2', part:2, unit:2, jp:'何も～ない', reading:'なにも～ない', mm:'ဘာမှ မ～ဘူး', en:'nothing (not anything)', pos:'Phrase', exJp:'まだ何も買ってない。', exMm:'အခုထိဘာမှ မဝယ်ရသေးဘူး။', exEn:'I haven’t bought anything yet.' },
+      { id:'p2u2_3', part:2, unit:2, jp:'何でも', reading:'なんでも', mm:'ဘာပဲဖြစ်ဖြစ်', en:'anything, everything', pos:'Phrase', exJp:'わからないことがあったら、何でも聞いてください。', exMm:'မသိတာရှိရင် ဘာပဲဖြစ်ဖြစ်မေးပါ။', exEn:'If there is anything you don’t understand, ask anything.' },
+      { id:'p2u2_4', part:2, unit:2, jp:'何とか', reading:'なんとか', mm:'တစ်နည်းနည်းဖြင့်', en:'somehow, manage to', pos:'Adverb', exJp:'だめかと思ったけど、何とか間に合った。', exMm:'မဖြစ်နိုင်တော့ဘူးလို့ထင်ခဲ့ပေမယ့် တစ်နည်းနည်းဖြင့်အချိန်မှီခဲ့တယ်။', exEn:'I thought I wouldn’t make it, but somehow I was on time.' },
+      { id:'p2u2_5', part:2, unit:2, jp:'何となく', reading:'なんとなく', mm:'ဘာရယ်မဟုတ်', en:'somehow, for no clear reason', pos:'Adverb', exJp:'何でこれにしたの？— 特に理由はないけど、何となく。', exMm:'ဘာလို့ဒီဟာကိုယူခဲ့တာလဲ။ — အထူးတလည်အကြောင်းပြချက်မရှိပါဘူး ဘာရယ်မဟုတ်။', exEn:'Why did you pick this? — No special reason, just felt like it.' },
+
+      // --- PART 2 · UNIT 3: 否定表現 ---
+      { id:'p2u3_1', part:2, unit:3, jp:'決して～ない', reading:'けっして～ない', mm:'ဘယ်တော့မှ မ～ဘူး', en:'never, by no means', pos:'Phrase', exJp:'皆さんのことは決して忘れません。', exMm:'အားလုံးကို ဘယ်တော့မှ မမေ့ပါဘူး။', exEn:'I will never forget all of you.' },
+      { id:'p2u3_2', part:2, unit:3, jp:'少しも～ない', reading:'すこしも～ない', mm:'နည်းနည်းလေးမှ မ～ဘူး', en:'not at all, not a bit', pos:'Phrase', exJp:'久しぶりに彼女と会ったけど、少しも変わらなかった。', exMm:'မတွေ့တာကြာတဲ့သူနဲ့တွေ့ခဲ့ပေမယ့် နည်းနည်းလေးမှပြောင်းလဲမနေခဲ့ဘူး။', exEn:'I met her after a long time, and she hasn’t changed a bit.' },
+      { id:'p2u3_3', part:2, unit:3, jp:'全然～ない', reading:'ぜんぜん～ない', mm:'လုံးဝ မ～ဘူး', en:'not at all', pos:'Phrase', exJp:'私もその映画見たけど、全然面白くなかった。', exMm:'ကျွန်တော်လည်း အဲ့ရုပ်ရှင်ကိုကြည့်ခဲ့ပေမယ့် လုံးဝစိတ်ဝင်စားဖို့မကောင်းခဲ့ဘူး။', exEn:'I saw that movie too, and it wasn’t interesting at all.' },
+      { id:'p2u3_4', part:2, unit:3, jp:'特に～ない', reading:'とくに～ない', mm:'အထူးတော့ မ～ဘူး', en:'nothing in particular', pos:'Phrase', exJp:'何か聞きたいことはありますか。— いいえ、特にありません。', exMm:'တစ်ခုခုမေးချင်တာများရှိလား။ — ဟင့်အင်း အထူးတော့မရှိပါဘူး။', exEn:'Is there anything you want to ask? — No, nothing in particular.' },
+      { id:'p2u3_5', part:2, unit:3, jp:'めったに～ない', reading:'めったに～ない', mm:'ရံဖန်ရံခါမှလွဲပြီး မ～ဘူး', en:'rarely, seldom', pos:'Phrase', exJp:'こんなきれいな景色はめったに見られませんよ。', exMm:'ဒီလောက်လှတဲ့ရှုခင်းမျိုးက ရံဖန်ရံခါမှလွဲပြီး မမြင်နိုင်ဘူးလေ။', exEn:'You rarely get to see such beautiful scenery.' },
+      { id:'p2u3_6', part:2, unit:3, jp:'もう～ない', reading:'もう～ない', mm:'နောက်ထပ် မ～တော့ဘူး', en:'no longer, not anymore', pos:'Phrase', exJp:'お腹いっぱいで、もう食べられない。', exMm:'ဗိုက်ပြည့်နေလို့ နောက်ထပ်မစားနိုင်တော့ဘူး။', exEn:'I’m full and can’t eat anymore.' },
+
+      // --- PART 2 · UNIT 11: 敬語 ---
+      { id:'p2u11_1', part:2, unit:11, jp:'方', reading:'かた', mm:'လူကြီးမင်း (=人)', en:'person (honorific)', pos:'Keigo', exJp:'あちらにいらっしゃる方はどなたですか。', exMm:'အဲ့မှာရှိတဲ့ပုဂ္ဂိုလ်က ဘယ်သူပါလဲ။', exEn:'Who is the person over there?' },
+      { id:'p2u11_2', part:2, unit:11, jp:'ございます', reading:'ございます', mm:'ရှိပါတယ် / ဖြစ်ပါတယ်', en:'to be / exist (polite)', pos:'Keigo', exJp:'こちらがLサイズでございます。', exMm:'ဒါကတော့ L ဆိုဒ်ဖြစ်ပါတယ်။', exEn:'This is the L size.' },
+      { id:'p2u11_3', part:2, unit:11, jp:'ご覧', reading:'ごらん', mm:'ကြည့်ရှု (=見る)', en:'looking (honorific)', pos:'Keigo', exJp:'皆様、こちらをご覧ください。', exMm:'အားလုံးပဲ ဒီဘက်ကိုကြည့်ရှုပေးပါ။', exEn:'Everyone, please look this way.' },
+      { id:'p2u11_4', part:2, unit:11, jp:'ご存知', reading:'ごぞんじ', mm:'သိရှိ (=知っている)', en:'knowing (honorific)', pos:'Keigo', exJp:'いい店をご存知でしたら、教えていただけませんか。', exMm:'ကောင်းတဲ့ဆိုင်ကိုသိရင် ပြောပြပေးလို့ရမလား။', exEn:'If you know a good shop, could you tell me?' },
+      { id:'p2u11_5', part:2, unit:11, jp:'いらっしゃる', reading:'いらっしゃる', mm:'ရှိ/လာ/သွား (=いる/来る)', en:'to be / come / go (honorific)', pos:'Keigo', exJp:'先生はロビーにいらっしゃいます。', exMm:'ဆရာက ဧည့်ခန်းမှာရှိပါတယ်။', exEn:'The teacher is in the lobby.' },
+      { id:'p2u11_6', part:2, unit:11, jp:'おっしゃる', reading:'おっしゃる', mm:'ပြော (=言う)', en:'to say (honorific)', pos:'Keigo', exJp:'先生が昨日おっしゃったことは本当ですよ。', exMm:'မနေ့က ဆရာပြောခဲ့တာက တကယ်ပဲနော်။', exEn:'What the teacher said yesterday is true.' },
+      { id:'p2u11_7', part:2, unit:11, jp:'召し上がる', reading:'めしあがる', mm:'သုံးဆောင် (=食べる/飲む)', en:'to eat / drink (honorific)', pos:'Keigo', exJp:'遠慮なく、お召し上がりください。', exMm:'အားမနာပဲ သုံးဆောင်ပါ။', exEn:'Please enjoy your meal without hesitation.' },
+      { id:'p2u11_8', part:2, unit:11, jp:'参る', reading:'まいる', mm:'လာ/သွား (=行く/来る humble)', en:'to go / come (humble)', pos:'Keigo', exJp:'明日、そちらに参ります。', exMm:'မနက်ဖြန် အဲ့ကိုလာခဲ့ပါမယ်။', exEn:'I will go there tomorrow.' },
+      { id:'p2u11_9', part:2, unit:11, jp:'お目にかかる', reading:'おめにかかる', mm:'တွေ့ဆုံ (=会う humble)', en:'to meet (humble)', pos:'Keigo', exJp:'明日、お目にかかれるのを楽しみにしております。', exMm:'မနက်ဖြန် တွေ့ဆုံရမှာကို ပျော်ရွှင်စွာဖြင့် မျှော်လင့်စောင့်စားနေပါတယ်။', exEn:'I look forward to meeting you tomorrow.' },
+      { id:'p2u11_10', part:2, unit:11, jp:'拝見（する）', reading:'はいけん（する）', mm:'ကြည့်ရှု (=見る humble)', en:'to view / inspect (humble)', pos:'Keigo', exJp:'乗車券を拝見します。', exMm:'ရထားစီးလက်မှတ်လေးများကို ကြည့်ရှုပါမယ်။', exEn:'May I see your ticket?' },
+
+      // --- PART 2 · UNIT 13: 動詞① ---
+      { id:'p2u13_1', part:2, unit:13, jp:'空く', reading:'あく', mm:'လွတ်သည်', en:'to become vacant/empty', pos:'Verb', exJp:'すみません、この席、空いていますか。', exMm:'တစ်ဆိတ်လောက် ဒီထိုင်ခုံလွတ်လား။', exEn:'Excuse me, is this seat available?' },
+      { id:'p2u13_2', part:2, unit:13, jp:'憧れる', reading:'あこがれる', mm:'အားကျသည်', en:'to admire, yearn for', pos:'Verb', exJp:'ずっと都会の生活に憧れていました。', exMm:'တောက်လျှောက် မြို့ကြီးနေထိုင်မှုဘဝကို အားကျနေခဲ့တယ်။', exEn:'I had long admired city life.' },
+      { id:'p2u13_3', part:2, unit:13, jp:'預かる', reading:'あずかる', mm:'သိမ်းဆည်းသည်', en:'to keep, look after', pos:'Verb', exJp:'コートとお荷物はこちらでお預かりします。', exMm:'ကုတ်အင်္ကျီနဲ့ အထုပ်အပိုးက ဒီဘက်မှာသိမ်းဆည်းထားပေးပါမယ်။', exEn:'We will keep your coat and luggage here.' },
+      { id:'p2u13_4', part:2, unit:13, jp:'扱う', reading:'あつかう', mm:'ကိုင်တွယ်သည်', en:'to handle, deal with', pos:'Verb', exJp:'割れやすいから、丁寧に扱ってください。', exMm:'ကွဲလွယ်သောကြောင့် ညင်ညင်သာသာကိုင်တွယ်ပါ။', exEn:'Since it is fragile, please handle it carefully.' },
+      { id:'p2u13_5', part:2, unit:13, jp:'合わせる', reading:'あわせる', mm:'ကိုက်ညီသည်၊ ချိန်ညှိသည်', en:'to adjust, match, combine', pos:'Verb', exJp:'この時計、だいぶ遅れてる。合わせないと。', exMm:'ဒီနာရီ တော်တော်လေးနောက်ကျနေတယ်။ မညှိလို့မရဘူး။', exEn:'This clock is quite slow. I need to adjust it.' },
+      { id:'p2u13_6', part:2, unit:13, jp:'祝う', reading:'いわう', mm:'ဂုဏ်ပြုဆုတောင်းသည်', en:'to celebrate', pos:'Verb', exJp:'友だちが誕生日を祝ってくれた。', exMm:'သူငယ်ချင်းက မွေးနေ့ကိုဂုဏ်ပြုဆုတောင်းပေးခဲ့တယ်။', exEn:'My friend celebrated my birthday.' },
+      { id:'p2u13_7', part:2, unit:13, jp:'疑う', reading:'うたがう', mm:'သံသယဖြစ်သည်', en:'to doubt, suspect', pos:'Verb', exJp:'別に疑っているわけじゃありません。', exMm:'အထွေအထူးသံသယဖြစ်စရာမရှိဘူး။', exEn:'It’s not that I doubt you.' },
+      { id:'p2u13_8', part:2, unit:13, jp:'気づく', reading:'きづく', mm:'သတိထားမိသည်', en:'to notice, realize', pos:'Verb', exJp:'先生が後ろにいることに気づかなかった。', exMm:'ဆရာနောက်မှာရှိနေတာကို သတိမထားမိခဲ့ဘူး။', exEn:'I didn’t notice the teacher was behind me.' },
+      { id:'p2u13_9', part:2, unit:13, jp:'繰り返す', reading:'くりかえす', mm:'ထပ်ဖန်တလဲလဲလုပ်သည်', en:'to repeat', pos:'Verb', exJp:'繰り返し練習することが大切です。', exMm:'ထပ်ဖန်တလဲလဲလေ့ကျင့်ဖို့က အရေးကြီးပါတယ်။', exEn:'It is important to practice repeatedly.' },
+      { id:'p2u13_10', part:2, unit:13, jp:'救う', reading:'すくう', mm:'ကယ်ဆယ်သည်', en:'to save, rescue', pos:'Verb', exJp:'一人でも多くの命を救ってほしい。', exMm:'တစ်ယောက်တည်းပဲဖြစ်ဖြစ် အသက်တွေအများကြီးကိုကယ်ဆယ်ချင်တယ်။', exEn:'I want to save as many lives as possible.' },
+
+      // --- PART 2 · UNIT 14: 動詞②（～する） ---
+      { id:'p2u14_1', part:2, unit:14, jp:'安定（する）', reading:'あんてい（する）', mm:'အတည်တကျဖြစ်ခြင်း', en:'stability, to stabilize', pos:'Verb/Noun', exJp:'安定した収入', exMm:'အတည်တကျဖြစ်သောလစာ', exEn:'a stable income' },
+      { id:'p2u14_2', part:2, unit:14, jp:'影響（する）', reading:'えいきょう（する）', mm:'လွှမ်းမိုးခြင်း', en:'influence, effect', pos:'Verb/Noun', exJp:'私が動物が好きなのは、きっと母の影響です。', exMm:'ကျွန်တော်က တိရစ္ဆာန်တွေကိုသဘောကျတာ သေချာပေါက်မေမေ့ရဲ့လွှမ်းမိုးမှုလို့ဖြစ်တယ်။', exEn:'The reason I like animals is surely my mother’s influence.' },
+      { id:'p2u14_3', part:2, unit:14, jp:'解決（する）', reading:'かいけつ（する）', mm:'ဖြေရှင်းခြင်း', en:'solution, to solve', pos:'Verb/Noun', exJp:'この問題が解決しないと、先に進めない。', exMm:'ဒီပြဿနာကိုမဖြေရှင်းရင် ရှေ့ဆက်သွားလို့မရဘူး။', exEn:'We cannot move forward unless this problem is solved.' },
+      { id:'p2u14_4', part:2, unit:14, jp:'回復（する）', reading:'かいふく（する）', mm:'ပြန်ကောင်းလာခြင်း', en:'recovery', pos:'Verb/Noun', exJp:'体力が回復するまで練習は休んだほうがいい。', exMm:'ကိုယ်ခံအားပြန်မကောင်းမချင်း လေ့ကျင့်ခန်းနားထားတာကောင်းမယ်လေ။', exEn:'You should rest from practice until your strength recovers.' },
+      { id:'p2u14_5', part:2, unit:14, jp:'確認（する）', reading:'かくにん（する）', mm:'သေချာအောင်စစ်ဆေးခြင်း', en:'confirmation, to confirm', pos:'Verb/Noun', exJp:'正しく記入されているか、もう一度確認してください。', exMm:'မှန်မှန်ကန်ကန်ရေးသွင်းထားလားဆိုတာ နောက်တစ်ကြိမ် သေချာအောင်စစ်ဆေးပေးပါ။', exEn:'Please double-check whether it is filled in correctly.' },
+      { id:'p2u14_6', part:2, unit:14, jp:'我慢（する）', reading:'がまん（する）', mm:'သည်းခံခြင်း', en:'patience, to endure', pos:'Verb/Noun', exJp:'もう一個食べたかったけど、我慢した。', exMm:'နောက်တစ်ခုစားချင်ပေမယ့် သည်းခံခဲ့တယ်။', exEn:'I wanted to eat one more, but I held back.' },
+      { id:'p2u14_7', part:2, unit:14, jp:'決定（する）', reading:'けってい（する）', mm:'ဆုံးဖြတ်ခြင်း', en:'decision, to decide', pos:'Verb/Noun', exJp:'えっ、中止？それは決定なんですか。', exMm:'ဟယ်... ရပ်နားလိုက်တာလား။ ဒါက အဆုံးအဖြတ်လား။', exEn:'Huh, canceled? Is that the final decision?' },
+      { id:'p2u14_8', part:2, unit:14, jp:'準備（する）', reading:'じゅんび（する）', mm:'အသင့်ပြင်ဆင်ခြင်း', en:'preparation', pos:'Verb/Noun', exJp:'会議で配る資料を準備しておいてください。', exMm:'အစည်းအဝေးတွင် ပေးဝေမယ့်အချက်အလက်များကို အသင့်ပြင်ဆင်ထားပါ။', exEn:'Please prepare the handouts for the meeting.' },
+      { id:'p2u14_9', part:2, unit:14, jp:'比較（する）', reading:'ひかく（する）', mm:'နှိုင်းယှဉ်ခြင်း', en:'comparison, to compare', pos:'Verb/Noun', exJp:'前回と比較すると、だいぶよくなっている。', exMm:'အရင်အကြိမ်နဲ့နှိုင်းယှဉ်ရင် တော်တော်လေးကောင်းလာတယ်။', exEn:'Compared with last time, it has improved a lot.' },
+      { id:'p2u14_10', part:2, unit:14, jp:'理解（する）', reading:'りかい（する）', mm:'နားလည်ခြင်း', en:'understanding, to comprehend', pos:'Verb/Noun', exJp:'この言葉の意味をやっと理解することができた。', exMm:'ဒီစကားလုံးရဲ့အဓိပ္ပာယ်ကို နောက်ဆုံးတော့နားလည်နိုင်ခဲ့တယ်။', exEn:'I was finally able to understand the meaning of this word.' },
+
+      // --- PART 2 · UNIT 16: 形容詞 ---
+      { id:'p2u16_1', part:2, unit:16, jp:'曖昧（な）', reading:'あいまい（な）', mm:'မရေရာသော၊ မတိကျသော', en:'vague, ambiguous', pos:'Na-Adj', exJp:'そんな曖昧な答えでは困ります。', exMm:'အဲ့လောက်မတိကျတဲ့အဖြေနဲ့ အခက်တွေ့လိမ့်မယ်။', exEn:'Such a vague answer is problematic.' },
+      { id:'p2u16_2', part:2, unit:16, jp:'怪しい', reading:'あやしい', mm:'သံသယဖြစ်ဖွယ်ကောင်းသော', en:'suspicious, dubious', pos:'I-Adj', exJp:'あそこにサングラスをかけた怪しい人がいる。', exMm:'ဟိုးမှာ နေကာမျက်မှန်ကိုတပ်ထားတဲ့ သံသယဖြစ်ဖွယ်ကောင်းတဲ့လူရှိတယ်။', exEn:'There is a suspicious person wearing sunglasses over there.' },
+      { id:'p2u16_3', part:2, unit:16, jp:'確実（な）', reading:'かくじつ（な）', mm:'တိကျသော', en:'certain, reliable', pos:'Na-Adj', exJp:'確実な方法', exMm:'တိကျတဲ့နည်းလမ်း', exEn:'a reliable method' },
+      { id:'p2u16_4', part:2, unit:16, jp:'詳しい', reading:'くわしい', mm:'အသေးစိတ်သော၊ နှံ့စပ်သော', en:'detailed, knowledgeable', pos:'I-Adj', exJp:'詳しい内容／説明', exMm:'အသေးစိတ်အကြောင်းအရာ/ရှင်းပြချက်', exEn:'detailed contents / explanation' },
+      { id:'p2u16_5', part:2, unit:16, jp:'幸運（な）', reading:'こううん（な）', mm:'ကံကောင်းသော', en:'fortunate, lucky', pos:'Na-Adj', exJp:'こんな素晴らしい経験ができて、幸運だと思う。', exMm:'အဲ့လိုကောင်းတဲ့အတွေ့အကြုံတွေရတာ ကံကောင်းတယ်လို့ထင်တယ်။', exEn:'I feel lucky to have had such a wonderful experience.' },
+      { id:'p2u16_6', part:2, unit:16, jp:'新鮮（な）', reading:'しんせん（な）', mm:'လတ်ဆတ်သော', en:'fresh', pos:'Na-Adj', exJp:'新鮮な野菜', exMm:'လတ်ဆတ်တဲ့ဟင်းသီးဟင်းရွက်', exEn:'fresh vegetables' },
+      { id:'p2u16_7', part:2, unit:16, jp:'正確（な）', reading:'せいかく（な）', mm:'တိကျသေချာသော', en:'accurate, exact', pos:'Na-Adj', exJp:'', exMm:'', exEn:'' },
+      { id:'p2u16_8', part:2, unit:16, jp:'退屈（な）', reading:'たいくつ（な）', mm:'ပျင်းရိသော', en:'boring, bored', pos:'Na-Adj', exJp:'退屈してるなら、こっち来てちょっと手伝って。', exMm:'ပျင်းနေတယ်ဆိုရင် ဒီဘက်လာပြီး နည်းနည်းကူညီပေး။', exEn:'If you are bored, come over here and help out a bit.' },
+      { id:'p2u16_9', part:2, unit:16, jp:'平和（な）', reading:'へいわ（な）', mm:'ငြိမ်းချမ်းသော', en:'peaceful', pos:'Na-Adj', exJp:'戦争のない、平和な世界になってほしいと思う。', exMm:'စစ်ပွဲမရှိတဲ့ ငြိမ်းချမ်းတဲ့ကမ္ဘာဖြစ်စေချင်တယ်လို့တွေးမိတယ်။', exEn:'I hope for a peaceful world without war.' },
+      { id:'p2u16_10', part:2, unit:16, jp:'冷静（な）', reading:'れいせい（な）', mm:'အေးဆေးသော၊ သွေးအေးသော', en:'calm, composed', pos:'Na-Adj', exJp:'冷静な判断', exMm:'သွေးအေးတဲ့ဆုံးဖြတ်မှု', exEn:'a calm judgment' },
+
+      // --- PART 2 · UNIT 17: 副詞 ---
+      { id:'p2u17_1', part:2, unit:17, jp:'一度に', reading:'いちどに', mm:'တစ်ကြိမ်တည်းဖြင့်', en:'all at once', pos:'Adverb', exJp:'一度に全部覚えられないので、メモを取ってもいいですか。', exMm:'တစ်ကြိမ်တည်းဖြင့် အကုန်မမှတ်နိုင်တာကြောင့် မှတ်စုမှတ်ထားတာရင်ကောင်းမလား။', exEn:'I can’t remember everything at once, so may I take notes?' },
+      { id:'p2u17_2', part:2, unit:17, jp:'いつか', reading:'いつか', mm:'တစ်နေ့နေ့တစ်ချိန်ချိန်', en:'someday', pos:'Adverb', exJp:'いつか、富士山に登ってみたいです。', exMm:'တစ်နေ့နေ့တစ်ချိန်ချိန် ဖူဂျီတောင်တက်ကြည့်ချင်တယ်။', exEn:'Someday I want to try climbing Mt. Fuji.' },
+      { id:'p2u17_3', part:2, unit:17, jp:'おそらく', reading:'おそらく', mm:'ဖြစ်နိုင်ချေရှိတာ', en:'probably, perhaps', pos:'Adverb', exJp:'おそらくこれが最後だと思います。', exMm:'ဖြစ်နိုင်ချေရှိတာက ဒီဟာနောက်ဆုံးလို့ထင်ပါတယ်။', exEn:'I think this is probably the last time.' },
+      { id:'p2u17_4', part:2, unit:17, jp:'きちんと', reading:'きちんと', mm:'သပ်သပ်ရပ်ရပ်', en:'neatly, properly', pos:'Adverb', exJp:'いすをきちんと並べておいてくれる？', exMm:'ထိုင်ခုံတွေကို သပ်သပ်ရပ်ရပ်စီထားပေးမလား။', exEn:'Could you arrange the chairs neatly?' },
+      { id:'p2u17_5', part:2, unit:17, jp:'偶然', reading:'ぐうぜん', mm:'အမှတ်မထင်', en:'by chance, accidentally', pos:'Adverb', exJp:'今朝、原さんと偶然、駅で会いました。', exMm:'ဒီမနက် ဟာရာစံနဲ့ အမှတ်မထင် ဘူတာမှာတွေ့ခဲ့တယ်။', exEn:'I ran into Mr. Hara at the station by chance this morning.' },
+      { id:'p2u17_6', part:2, unit:17, jp:'結局', reading:'けっきょく', mm:'နောက်ဆုံးမှာ', en:'after all, in the end', pos:'Adverb', exJp:'この前の話、結局、どうなりましたか。', exMm:'ဟိုတစ်ခါကစကားက နောက်ဆုံးမှာ ဘယ်လိုဖြစ်ခဲ့လဲ။', exEn:'What happened with that talk from before, in the end?' },
+      { id:'p2u17_7', part:2, unit:17, jp:'早速', reading:'さっそく', mm:'မဆိုင်းမတွ', en:'immediately, right away', pos:'Adverb', exJp:'新聞に広告を出したら、早速、電話がかかってきた。', exMm:'သတင်းစာမှာကြော်ငြာထည့်လိုက်တာ မဆိုင်းမတွ ဖုန်းတွေဝင်လာခဲ့တယ်။', exEn:'When we put an ad in the paper, calls came in right away.' },
+      { id:'p2u17_8', part:2, unit:17, jp:'徐々に', reading:'じょじょに', mm:'တဖြည်းဖြည်း', en:'gradually', pos:'Adverb', exJp:'事故の原因が、徐々に明らかになってきた。', exMm:'မတော်တဆမှုရဲ့အကြောင်းရင်းက တဖြည်းဖြည်းပေါ်လွင်လာခဲ့တယ်။', exEn:'The cause of the accident gradually became clear.' },
+      { id:'p2u17_9', part:2, unit:17, jp:'絶対に', reading:'ぜったいに', mm:'သေချာပေါက်၊ လုံးဝ', en:'definitely, absolutely', pos:'Adverb', exJp:'絶対に遅刻しないでください。', exMm:'လုံးဝနောက်မကျပါနဲ့။', exEn:'Please do not be late under any circumstances.' },
+      { id:'p2u17_10', part:2, unit:17, jp:'間もなく', reading:'まもなく', mm:'မကြာမီ', en:'soon, shortly', pos:'Adverb', exJp:'間もなく、試合開始です。', exMm:'မကြာမီ ပြိုင်ပွဲစတင်ပါတော့မယ်။', exEn:'The match will start shortly.' },
+
+      // --- PART 2 · UNIT 18: 接続詞 ---
+      { id:'p2u18_1', part:2, unit:18, jp:'あるいは', reading:'あるいは', mm:'သို့မဟုတ်', en:'or, alternatively', pos:'Conj', exJp:'メールあるいはファックスでお送りください。', exMm:'မေးလ် သို့မဟုတ် ဖက်စ်ဖြင့် ပေးပို့ပေးပါ။', exEn:'Please send it by email or fax.' },
+      { id:'p2u18_2', part:2, unit:18, jp:'したがって', reading:'したがって', mm:'သို့ဖြစ်ပါ၍', en:'therefore, consequently', pos:'Conj', exJp:'従って、今回はBチームの勝ちです。', exMm:'သို့ဖြစ်ပါ၍ ဒီတစ်ကြိမ်ကတော့ Bအသင်းကအနိုင်ရရှိပါတယ်။', exEn:'Therefore, Team B wins this time.' },
+      { id:'p2u18_3', part:2, unit:18, jp:'そして', reading:'そして', mm:'ထို့နောက်၊ ပြီးတော့', en:'and then', pos:'Conj', exJp:'そして、ぜひ、富士山に登ってみたいと思っています。', exMm:'ပြီးတော့ သေချာပေါက်ဖူဂျီတောင်ကိုလည်း တက်ကြည့်ချင်လို့ တွေးထားပါတယ်။', exEn:'And then, I definitely want to try climbing Mt. Fuji.' },
+      { id:'p2u18_4', part:2, unit:18, jp:'その上', reading:'そのうえ', mm:'အဲ့ဒီအပြင်', en:'moreover, on top of that', pos:'Conj', exJp:'食事をごちそうになって、その上、お土産までいただいたんです。', exMm:'ထမင်းကျွေးပြီး အဲ့ဒီအပြင် လက်ဆောင်ပါရခဲ့သေးတယ်။', exEn:'They treated me to a meal, and on top of that, even gave me a souvenir.' },
+      { id:'p2u18_5', part:2, unit:18, jp:'ただし', reading:'ただし', mm:'ဒါပေမဲ့လည်း', en:'however, provided that', pos:'Conj', exJp:'時給は1,000円です。ただし、最初の2週間は800円です。', exMm:'တစ်နာရီလစာက ယန်း၁၀၀၀ဖြစ်ပါတယ်။ ဒါပေမဲ့လည်း ပထမ၂ပတ်က ယန်း၈၀၀ဖြစ်ပါတယ်။', exEn:'The hourly wage is ¥1,000. However, it is ¥800 for the first two weeks.' },
+      { id:'p2u18_6', part:2, unit:18, jp:'つまり', reading:'つまり', mm:'တစ်နည်းအားဖြင့်', en:'in other words, that is', pos:'Conj', exJp:'まず経済的なサポート、つまり、お金が必要なのです。', exMm:'အရင်ဆုံး စီးပွားရေးထောက်ပံ့မှု တစ်နည်းအားဖြင့် ငွေကြေးလိုအပ်တယ်။', exEn:'First we need financial support—in other words, money.' },
+      { id:'p2u18_7', part:2, unit:18, jp:'ところで', reading:'ところで', mm:'စကားမစပ်', en:'by the way', pos:'Conj', exJp:'ところで、来週の土曜って、何か予定ある？', exMm:'စကားမစပ် လာမယ့်အပတ်စနေနေ့ တစ်ခုခုအစီအစဉ်များရှိလား။', exEn:'By the way, do you have any plans next Saturday?' },
+      { id:'p2u18_8', part:2, unit:18, jp:'もしも', reading:'もしも', mm:'အကယ်၍များ', en:'if by any chance', pos:'Conj', exJp:'もしも事実なら、絶対に許されないことです。', exMm:'အကယ်၍များတကယ်ဖြစ်မယ်ဆိုရင် လုံးဝခွင့်မလွှတ်နိုင်တဲ့အရာပဲ။', exEn:'If that is true, it is completely unforgivable.' },
+
+      // --- PART 2 · UNIT 19: ぎおん語・ぎたい語 ---
+      { id:'p2u19_1', part:2, unit:19, jp:'いらいら（する）', reading:'いらいら（する）', mm:'ဒေါသဖြစ်ခြင်း（သည်）', en:'to get irritated, impatient', pos:'Onomato', exJp:'そんなにいらいらしないでよ。もうすぐ来るって。', exMm:'အဲ့လောက်ဒေါသထွက်ပြီးလောမနေပါနဲ့။ မကြာခင်ဘတ်စ်ကားလာတော့မယ်တဲ့။', exEn:'Don’t get so irritated. It’ll be here soon.' },
+      { id:'p2u19_2', part:2, unit:19, jp:'うっかり（する）', reading:'うっかり（する）', mm:'အမှုမဲ့အမှတ်မဲ့（သည်）', en:'carelessly, accidentally', pos:'Onomato', exJp:'返事をするのをうっかり忘れてた。', exMm:'အကြောင်းပြန်ဖို့ကို အမှုမဲ့အမှတ်မဲ့မေ့သွားခဲ့တယ်။', exEn:'I carelessly forgot to reply.' },
+      { id:'p2u19_3', part:2, unit:19, jp:'ぎりぎり', reading:'ぎりぎり', mm:'ကပ်သီလေး', en:'just barely, at the last minute', pos:'Onomato', exJp:'だめかと思ったけど、ぎりぎり間に合った。', exMm:'မရတော့ဘူးလို့ထင်ခဲ့ပေမယ့် ကပ်သီလေး မှီသွားခဲ့တယ်။', exEn:'I thought I wouldn’t make it, but I just barely did.' },
+      { id:'p2u19_4', part:2, unit:19, jp:'ぐっすり', reading:'ぐっすり', mm:'နှစ်နှစ်ခြိုက်ခြိုက်', en:'soundly (asleep)', pos:'Onomato', exJp:'昨日はぐっすり眠れましたか。', exMm:'မနေ့က နှစ်နှစ်ခြိုက်ခြိုက်အိပ်ပျော်သွားခဲ့လား။', exEn:'Did you sleep soundly last night?' },
+      { id:'p2u19_5', part:2, unit:19, jp:'すっきり（する）', reading:'すっきり（する）', mm:'လန်းလန်းဆန်းဆန်း（ဖြစ်သည်）', en:'refreshed, relieved', pos:'Onomato', exJp:'シャワーを浴びたらすっきりした。', exMm:'ရေချိုးလိုက်တဲ့အခါ လန်းလန်းဆန်းဆန်းဖြစ်သွားခဲ့တယ်။', exEn:'I felt refreshed after taking a shower.' },
+      { id:'p2u19_6', part:2, unit:19, jp:'どきどき（する）', reading:'どきどき（する）', mm:'ရင်တုန်ခြင်း（သည်）', en:'heart pounding (nervous/excited)', pos:'Onomato', exJp:'合格発表を見に行った時はすごくどきどきしました。', exMm:'အောင်စာရင်းကို ကြည့်ဖို့သွားတဲ့အချိန်တုန်းက အရမ်းရင်တုန်ခဲ့တယ်။', exEn:'My heart was pounding when I went to check the exam results.' },
+      { id:'p2u19_7', part:2, unit:19, jp:'のんびり（する）', reading:'のんびり（する）', mm:'အေးအေးဆေးဆေး（လုပ်သည်）', en:'relaxing, leisurely', pos:'Onomato', exJp:'たまには温泉でのんびりしたいです。', exMm:'တစ်ခါတစ်လေ ရေပူစမ်းကိုသွားပြီးအေးအေးဆေးဆေးနေချင်တယ်။', exEn:'Once in a while I want to relax at a hot spring.' },
+      { id:'p2u19_8', part:2, unit:19, jp:'ぺらぺら', reading:'ぺらぺら', mm:'ကျွမ်းကျွမ်းကျင်ကျင်', en:'fluently (language)', pos:'Onomato', exJp:'彼女はアメリカ育ちだから、英語がぺらぺらです。', exMm:'သူမက အမေရိကမှာကြီးပြင်းလာတာကြောင့် အင်္ဂလိပ်စကားက ကျွမ်းကျွမ်းကျင်ကျင်ပြောနိုင်တယ်။', exEn:'Because she grew up in America, she speaks English fluently.' },
+      { id:'p2u19_9', part:2, unit:19, jp:'わくわく（する）', reading:'わくわく（する）', mm:'စိတ်လှုပ်ရှားခြင်း（သည်）', en:'excited, thrilled', pos:'Onomato', exJp:'カルロスの演奏を生で聴けると思うと、わくわくするね。', exMm:'ကာလိုစ်ရဲ့တီးမှုတ်ဖျော်ဖြေမှုကို တိုက်ရိုက်နားထောင်ရနိုင်မယ်လို့တွေးလိုက်ရင် စိတ်လှုပ်ရှားမိတယ်။', exEn:'I get excited thinking I can hear Carlos play live.' },
+
+      // --- PART 2 · UNIT 20: カタカナ語 ---
+      { id:'p2u20_1', part:2, unit:20, jp:'アドバイス（する）', reading:'あどばいす（する）', mm:'အကြံပေးခြင်း（သည်）', en:'advice, to advise', pos:'Katakana', exJp:'何かいいアドバイスをしてもらえませんか。', exMm:'တစ်ခုခုအကြံပေးလို့မရဘူးလား။', exEn:'Could you give me some good advice?' },
+      { id:'p2u20_2', part:2, unit:20, jp:'アナウンス（する）', reading:'あなうんす（する）', mm:'ကြေညာခြင်း（သည်）', en:'announcement', pos:'Katakana', exJp:'駅のアナウンス、聞いた？電車が遅れるって。', exMm:'ဘူတာကကြေညာတာကိုကြားလား။ ရထားနောက်ကျမယ်တဲ့။', exEn:'Did you hear the station announcement? The train is delayed.' },
+      { id:'p2u20_3', part:2, unit:20, jp:'イメージ（する）', reading:'いめーじ（する）', mm:'ပုံဖော်ခြင်း', en:'image, impression', pos:'Katakana', exJp:'「日本」と聞いて、どんなイメージが浮かびますか。', exMm:'「ဂျပန်」လို့ကြားလိုက်ရင် ဘယ်လိုပုံရိပ်မျိုးပေါ်လာလဲ။', exEn:'What image comes to mind when you hear "Japan"?' },
+      { id:'p2u20_4', part:2, unit:20, jp:'インタビュー（する）', reading:'いんたびゅー（する）', mm:'အင်တာဗျူး（လုပ်သည်）', en:'interview', pos:'Katakana', exJp:'これから選手へのインタビューが行われます。', exMm:'အခုကစပြီး လက်ရွေးစင်တွေနဲ့ အင်တာဗျူးပြုလုပ်ပါမယ်။', exEn:'An interview with the players will now take place.' },
+      { id:'p2u20_5', part:2, unit:20, jp:'エネルギー', reading:'えねるぎー', mm:'စွမ်းအား', en:'energy', pos:'Katakana', exJp:'太陽エネルギー', exMm:'နေရောင်ခြည်စွမ်းအား', exEn:'solar energy' },
+      { id:'p2u20_6', part:2, unit:20, jp:'カジュアル（な）', reading:'かじゅある（な）', mm:'ထသွားထလာဖြစ်（သော）', en:'casual', pos:'Katakana', exJp:'カジュアルな格好でかまいません。', exMm:'ထသွားထလာပုံစံမျိုးလည်း ကိစ္စမရှိပါဘူး။', exEn:'Casual attire is completely fine.' },
+      { id:'p2u20_7', part:2, unit:20, jp:'スケジュール', reading:'すけじゅーる', mm:'အချိန်ဇယား', en:'schedule', pos:'Katakana', exJp:'スケジュールを立てる', exMm:'အချိန်ဇယားကိုရေးဆွဲတယ်။', exEn:'to make a schedule' },
+      { id:'p2u20_8', part:2, unit:20, jp:'チャレンジ（する）', reading:'ちゃれんじ（する）', mm:'စိန်ခေါ်ခြင်း（သည်）', en:'challenge, to try', pos:'Katakana', exJp:'もう一回チャレンジしたら？', exMm:'နောက်တစ်ကြိမ်စိန်ခေါ်ကြည့်ရင်ရော။', exEn:'Why not try challenging it once more?' },
+      { id:'p2u20_9', part:2, unit:20, jp:'ボランティア', reading:'ぼらんてぃあ', mm:'လုပ်အားပေးစေတနာ့ဝန်ထမ်း', en:'volunteer', pos:'Katakana', exJp:'ボランティアで通訳をする', exMm:'လုပ်အားပေးဘာသာပြန်လုပ်ဆောင်တယ်။', exEn:'to interpret as a volunteer' },
+      { id:'p2u20_10', part:2, unit:20, jp:'リラックス（する）', reading:'りらっくす（する）', mm:'သက်တောင့်သက်သာရှိခြင်း（သည်）', en:'to relax', pos:'Katakana', exJp:'子どもたちはみんな、リラックスしているみたいです。', exMm:'ကလေးတွေ အားလုံးသက်တောင့်သက်သာရှိတဲ့ပုံပဲ။', exEn:'All the children seem relaxed.' },
+    ];
+
+    // =========================================================================
+    // STATE MANAGEMENT (localStorage safe wrapper)
+    // =========================================================================
+    const STORAGE_KEY = 'kotoba2400_state_v1';
+    const defaultState = {
+      learnedIds: [],
+      bookmarkedIds: [],
+      customWords: [],
+      bestQuizPct: 0,
+      quizHistory: [],
+      showFurigana: true,
+      langMode: 'both',
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          learnedIds: Array.isArray(parsed.learnedIds) ? parsed.learnedIds : [],
+          bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+          customWords: Array.isArray(parsed.customWords) ? parsed.customWords : [],
+          bestQuizPct: typeof parsed.bestQuizPct === 'number' ? parsed.bestQuizPct : 0,
+          quizHistory: Array.isArray(parsed.quizHistory) ? parsed.quizHistory : [],
+          showFurigana: parsed.showFurigana !== false,
+          langMode: ['both', 'mm', 'en'].includes(parsed.langMode) ? parsed.langMode : 'both',
+        };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    let state = loadState();
+    let currentTab = 'explore';
+    let expandAllExamples = false;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / sandbox restrictions
+      }
+    }
+
+    function getAllWords() {
+      return [...BASE_WORDS, ...state.customWords];
+    }
+
+    function getUnitMeta(part, unit) {
+      return UNITS.find(u => u.part === Number(part) && u.unit === Number(unit)) || {
+        part: Number(part), unit: Number(unit), jp: `Unit ${unit}`, reading: '', mm: '', en: `Unit ${unit}`
+      };
+    }
+
+    function isLearned(id) { return state.learnedIds.includes(id); }
+    function isBookmarked(id) { return state.bookmarkedIds.includes(id); }
+
+    function toggleLearned(id) {
+      const idx = state.learnedIds.indexOf(id);
+      if (idx >= 0) state.learnedIds.splice(idx, 1);
+      else state.learnedIds.push(id);
+      saveState();
+      updateHeroStats();
+    }
+
+    function toggleBookmark(id) {
+      const idx = state.bookmarkedIds.indexOf(id);
+      if (idx >= 0) state.bookmarkedIds.splice(idx, 1);
+      else state.bookmarkedIds.push(id);
+      saveState();
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Toast notification
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-slate-800' : 'bg-n3-700';
+      el.className = `toast-enter pointer-events-auto px-4 py-2.5 rounded-xl text-white text-xs font-semibold shadow-lg ${bg}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    // Text-to-Speech (Japanese)
+    function speakJp(text) {
+      if (!text) return;
+      try {
+        if (!('speechSynthesis' in window)) {
+          showToast('Audio pronunciation is not supported in this browser.', 'info');
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices();
+        const jpVoice = voices.find(v => v.lang && v.lang.startsWith('ja'));
+        if (jpVoice) utter.voice = jpVoice;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Could not play audio.', 'error');
+      }
+    }
+
+    // Apply global display classes (furigana & language mode)
+    function applyDisplayPreferences() {
+      const main = document.getElementById('appMain');
+      main.classList.toggle('hide-reading', !state.showFurigana);
+      main.classList.remove('lang-mm-only', 'lang-en-only');
+      if (state.langMode === 'mm') main.classList.add('lang-mm-only');
+      if (state.langMode === 'en') main.classList.add('lang-en-only');
+
+      const fBtn = document.getElementById('furiganaToggleBtn');
+      fBtn.textContent = state.showFurigana ? 'ふりがな: ON' : 'ふりがな: OFF';
+      fBtn.className = state.showFurigana
+        ? 'px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-n3-200 bg-n3-50 text-n3-700 transition-colors whitespace-nowrap'
+        : 'px-2.5 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 bg-slate-100 text-slate-500 transition-colors whitespace-nowrap';
+
+      document.getElementById('langModeSelect').value = state.langMode;
+    }
+
+    function updateHeroStats() {
+      const total = getAllWords().length;
+      const learned = state.learnedIds.filter(id => getAllWords().some(w => w.id === id)).length;
+      const pct = total > 0 ? Math.round((learned / total) * 100) : 0;
+      document.getElementById('heroTotalWords').textContent = total;
+      document.getElementById('heroLearnedCount').textContent = learned;
+      document.getElementById('heroMasteryPct').textContent = pct + '%';
+    }
+
+    // Populate Unit dropdown dynamically for any part selector
+    function populateUnitSelect(selectEl, partVal) {
+      const prev = selectEl.value;
+      const filtered = UNITS.filter(u => partVal === 'all' || u.part === Number(partVal));
+      selectEl.innerHTML = `<option value="all">All Units</option>` +
+        filtered.map(u => {
+          const val = `${u.part}-${u.unit}`;
+          return `<option value="${val}">P${u.part} · U${u.unit}: ${escapeHtml(u.jp)} (${escapeHtml(u.en)})</option>`;
+        }).join('');
+      if ([...selectEl.options].some(o => o.value === prev)) selectEl.value = prev;
+      else selectEl.value = 'all';
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      const target = document.getElementById(`view-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors bg-n3-600 text-white shadow-sm'
+          : 'nav-tab px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition-colors text-slate-600 hover:bg-slate-100';
+      });
+
+      if (tab === 'explore') renderExplore();
+      if (tab === 'flashcards') { buildFlashcardDeck(); renderFlashcard(); }
+      if (tab === 'progress') renderProgress();
+    }
+
+    // =========================================================================
+    // VIEW 1: EXPLORE
+    // =========================================================================
+    function getExploreFiltered() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const partVal = document.getElementById('partFilter').value;
+      const unitVal = document.getElementById('unitFilter').value;
+      const statusVal = document.getElementById('statusFilter').value;
+
+      return getAllWords().filter(w => {
+        if (partVal !== 'all' && w.part !== Number(partVal)) return false;
+        if (unitVal !== 'all' && `${w.part}-${w.unit}` !== unitVal) return false;
+        if (statusVal === 'learned' && !isLearned(w.id)) return false;
+        if (statusVal === 'unlearned' && isLearned(w.id)) return false;
+        if (statusVal === 'bookmarked' && !isBookmarked(w.id)) return false;
+        if (q) {
+          const hay = `${w.jp} ${w.reading} ${w.mm} ${w.en} ${w.exJp || ''} ${w.exMm || ''} ${w.exEn || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderExplore() {
+      const words = getExploreFiltered();
+      const grid = document.getElementById('wordGrid');
+      const empty = document.getElementById('exploreEmptyState');
+      const countEl = document.getElementById('exploreResultCount');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      clearBtn.classList.toggle('hidden', !document.getElementById('searchInput').value.trim());
+      countEl.textContent = `Showing ${words.length} of ${getAllWords().length} words`;
+
+      if (words.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = words.map(w => {
+        const learned = isLearned(w.id);
+        const bookmarked = isBookmarked(w.id);
+        const partColor = w.part === 1 ? 'bg-n3-50 text-n3-700 border-n3-200' : 'bg-sky-50 text-sky-700 border-sky-200';
+        const hasEx = Boolean(w.exJp);
+        return `
+          <article data-word-id="${escapeHtml(w.id)}" class="bg-white rounded-2xl border ${learned ? 'border-n3-300 bg-n3-50/20' : 'border-slate-200'} p-4 card-shadow flex flex-col justify-between gap-3 transition hover:border-n3-400">
+            <div class="space-y-2.5">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${partColor}">P${w.part} · U${w.unit}</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-action="speak" data-text="${escapeHtml(w.jp)}" title="Pronounce"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-n3-700 hover:bg-n3-50 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                  </button>
+                  <button type="button" data-action="bookmark" data-id="${escapeHtml(w.id)}" title="Bookmark"
+                    class="p-1.5 rounded-lg transition ${bookmarked ? 'text-amber-500 bg-amber-50' : 'text-slate-300 hover:text-amber-500 hover:bg-amber-50'}">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"></path>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Word Display -->
+              <div>
+                <div class="reading-text text-xs font-medium text-n3-700 font-jp">${escapeHtml(w.reading)}</div>
+                <div class="flex items-baseline justify-between gap-2">
+                  <h3 class="text-2xl font-bold text-slate-900 font-jp">${escapeHtml(w.jp)}</h3>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0">${escapeHtml(w.pos || '')}</span>
+                </div>
+              </div>
+
+              <!-- Meanings -->
+              <div class="space-y-1 pt-1 border-t border-slate-100">
+                <div class="mm-text text-sm font-medium text-emerald-900 font-mm">${escapeHtml(w.mm)}</div>
+                <div class="en-text text-sm font-medium text-slate-700">${escapeHtml(w.en)}</div>
+              </div>
+
+              <!-- Example Sentence -->
+              ${hasEx ? `
+                <div class="pt-1">
+                  <button type="button" data-action="toggle-ex" class="text-[11px] font-semibold text-n3-700 hover:underline">
+                    ${expandAllExamples ? 'Hide Example' : 'Show Example'}
+                  </button>
+                  <div class="example-panel ${expandAllExamples ? '' : 'hidden'} mt-2 bg-slate-50 rounded-xl p-2.5 border border-slate-100 space-y-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <p class="text-xs font-medium text-slate-900 font-jp leading-relaxed">${escapeHtml(w.exJp)}</p>
+                      <button type="button" data-action="speak" data-text="${escapeHtml(w.exJp)}" class="text-[11px] shrink-0 text-slate-400 hover:text-n3-700" title="Listen example">🔊</button>
+                    </div>
+                    ${w.exMm ? `<p class="mm-text text-[11px] text-slate-700 font-mm">${escapeHtml(w.exMm)}</p>` : ''}
+                    ${w.exEn ? `<p class="en-text text-[11px] text-slate-500">${escapeHtml(w.exEn)}</p>` : ''}
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Card Footer -->
+            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+              <button type="button" data-action="learned" data-id="${escapeHtml(w.id)}"
+                class="w-full py-1.5 rounded-xl text-xs font-semibold transition flex items-center justify-center gap-1.5 ${learned ? 'bg-n3-600 text-white hover:bg-n3-700' : 'bg-slate-100 text-slate-600 hover:bg-n3-100 hover:text-n3-800'}">
+                ${learned ? '✓ Learned' : 'Mark as Learned'}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // Event delegation on Word Grid
+    document.getElementById('wordGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+      if (action === 'speak') {
+        speakJp(btn.dataset.text);
+      } else if (action === 'bookmark') {
+        toggleBookmark(btn.dataset.id);
+        renderExplore();
+      } else if (action === 'learned') {
+        toggleLearned(btn.dataset.id);
+        renderExplore();
+      } else if (action === 'toggle-ex') {
+        const panel = btn.nextElementSibling;
+        if (!panel) return;
+        const hidden = panel.classList.toggle('hidden');
+        btn.textContent = hidden ? 'Show Example' : 'Hide Example';
+      }
+    });
+
+    // =========================================================================
+    // VIEW 2: FLASHCARDS
+    // =========================================================================
+    let fcDeck = [];
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function buildFlashcardDeck(shuffle = false) {
+      const partVal = document.getElementById('fcPartFilter').value;
+      const unitVal = document.getElementById('fcUnitFilter').value;
+      const scopeVal = document.getElementById('fcScopeFilter').value;
+
+      let list = getAllWords().filter(w => {
+        if (partVal !== 'all' && w.part !== Number(partVal)) return false;
+        if (unitVal !== 'all' && `${w.part}-${w.unit}` !== unitVal) return false;
+        if (scopeVal === 'unlearned' && isLearned(w.id)) return false;
+        if (scopeVal === 'bookmarked' && !isBookmarked(w.id)) return false;
+        return true;
+      });
+
+      if (shuffle) {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+      fcDeck = list;
+      fcIndex = 0;
+      fcFlipped = false;
+    }
+
+    function renderFlashcard() {
+      const wrapper = document.getElementById('fcCardWrapper');
+      const controls = document.getElementById('fcControls');
+      const empty = document.getElementById('fcEmptyState');
+      const inner = document.getElementById('fcInner');
+
+      if (fcDeck.length === 0) {
+        wrapper.classList.add('hidden');
+        controls.classList.add('hidden');
+        empty.classList.remove('hidden');
+        document.getElementById('fcCounterText').textContent = 'Card 0 of 0';
+        document.getElementById('fcProgressBar').style.width = '0%';
+        document.getElementById('fcLearnedBadge').textContent = '';
+        return;
+      }
+
+      wrapper.classList.remove('hidden');
+      controls.classList.remove('hidden');
+      empty.classList.add('hidden');
+
+      const w = fcDeck[fcIndex];
+      const uMeta = getUnitMeta(w.part, w.unit);
+      inner.classList.toggle('rotate-y-180', fcFlipped);
+
+      document.getElementById('fcCounterText').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fcProgressBar').style.width = `${Math.round(((fcIndex + 1) / fcDeck.length) * 100)}%`;
+      document.getElementById('fcLearnedBadge').textContent = isLearned(w.id) ? '✓ Learned' : '';
+
+      document.getElementById('fcFrontBadge').textContent = `Part ${w.part} · Unit ${w.unit} (${uMeta.en})`;
+      document.getElementById('fcFrontBadge').className = w.part === 1
+        ? 'text-xs font-bold px-2.5 py-1 rounded-full bg-n3-50 text-n3-700'
+        : 'text-xs font-bold px-2.5 py-1 rounded-full bg-sky-50 text-sky-700';
+
+      document.getElementById('fcReading').textContent = w.reading;
+      document.getElementById('fcWordJp').textContent = w.jp;
+      document.getElementById('fcPos').textContent = w.pos || '';
+      document.getElementById('fcBackWordJp').textContent = w.jp;
+      document.getElementById('fcBackReading').textContent = w.reading;
+      document.getElementById('fcMeaningMm').textContent = w.mm;
+      document.getElementById('fcMeaningEn').textContent = w.en;
+
+      const exBox = document.getElementById('fcExampleBox');
+      if (w.exJp) {
+        exBox.classList.remove('hidden');
+        document.getElementById('fcExJp').textContent = w.exJp;
+        document.getElementById('fcExMm').textContent = w.exMm || '';
+        document.getElementById('fcExEn').textContent = w.exEn || '';
+      } else {
+        exBox.classList.add('hidden');
+      }
+
+      const bmBtn = document.getElementById('fcBookmarkBtn');
+      bmBtn.className = isBookmarked(w.id)
+        ? 'p-2 rounded-full bg-amber-100 text-amber-500 transition'
+        : 'p-2 rounded-full bg-slate-100 hover:bg-amber-100 text-slate-400 hover:text-amber-500 transition';
+    }
+
+    function fcStep(delta) {
+      if (fcDeck.length === 0) return;
+      fcFlipped = false;
+      fcIndex = (fcIndex + delta + fcDeck.length) % fcDeck.length;
+      renderFlashcard();
+    }
+
+    // =========================================================================
+    // VIEW 3: QUIZ
+    // =========================================================================
+    let quizState = {
+      questions: [],
+      index: 0,
+      score: 0,
+      streak: 0,
+      mode: 'jp-en',
+      answered: false,
+      missed: [],
+    };
+
+    function shuffleArr(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz() {
+      const partVal = document.getElementById('quizPartSelect').value;
+      const unitVal = document.getElementById('quizUnitSelect').value;
+      const mode = document.getElementById('quizModeSelect').value;
+      const requestedCount = Number(document.getElementById('quizCountSelect').value);
+
+      const pool = getAllWords().filter(w => {
+        if (partVal !== 'all' && w.part !== Number(partVal)) return false;
+        if (unitVal !== 'all' && `${w.part}-${w.unit}` !== unitVal) return false;
+        return true;
+      });
+
+      if (pool.length < 4) {
+        showToast('Need at least 4 words in this unit/part to start a quiz.', 'error');
+        return;
+      }
+
+      const selected = shuffleArr(pool).slice(0, Math.min(requestedCount, pool.length));
+      const allPool = getAllWords();
+
+      const questions = selected.map(target => {
+        const distractorPool = shuffleArr(allPool.filter(w => w.id !== target.id && w.en !== target.en));
+        const options = shuffleArr([target, ...distractorPool.slice(0, 3)]);
+        return { target, options };
+      });
+
+      quizState = { questions, index: 0, score: 0, streak: 0, mode, answered: false, missed: [] };
+
+      document.getElementById('quizSetupPanel').classList.add('hidden');
+      document.getElementById('quizResultPanel').classList.add('hidden');
+      document.getElementById('quizActivePanel').classList.remove('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const q = quizState.questions[quizState.index];
+      const total = quizState.questions.length;
+      const m = quizState.mode;
+      quizState.answered = false;
+
+      document.getElementById('quizProgressLabel').textContent = `Question ${quizState.index + 1} / ${total}`;
+      document.getElementById('quizScoreLabel').textContent = `Score: ${quizState.score}`;
+      document.getElementById('quizStreakLabel').textContent = `🔥 ${quizState.streak}`;
+      document.getElementById('quizProgressBar').style.width = `${Math.round(((quizState.index + 1) / total) * 100)}%`;
+      document.getElementById('quizPromptUnit').textContent = `Part ${q.target.part} · Unit ${q.target.unit}`;
+
+      const mainEl = document.getElementById('quizQuestionMain');
+      const subEl = document.getElementById('quizQuestionSub');
+      const speakBtn = document.getElementById('quizSpeakBtn');
+
+      if (m === 'jp-en' || m === 'jp-mm') {
+        mainEl.textContent = q.target.jp;
+        mainEl.className = 'text-3xl sm:text-4xl font-bold text-slate-900 font-jp';
+        subEl.textContent = q.target.reading;
+        subEl.classList.remove('hidden');
+        speakBtn.classList.remove('hidden');
+      } else if (m === 'mm-jp') {
+        mainEl.textContent = q.target.mm;
+        mainEl.className = 'text-2xl sm:text-3xl font-bold text-slate-900 font-mm';
+        subEl.classList.add('hidden');
+        speakBtn.classList.add('hidden');
+      } else {
+        mainEl.textContent = q.target.en;
+        mainEl.className = 'text-2xl sm:text-3xl font-bold text-slate-900';
+        subEl.classList.add('hidden');
+        speakBtn.classList.add('hidden');
+      }
+
+      const optsGrid = document.getElementById('quizOptionsGrid');
+      optsGrid.innerHTML = q.options.map((opt, idx) => {
+        let label = '';
+        let extraClass = '';
+        if (m === 'jp-en') label = opt.en;
+        else if (m === 'jp-mm') { label = opt.mm; extraClass = 'font-mm'; }
+        else { label = `${opt.jp} (${opt.reading})`; extraClass = 'font-jp'; }
+        return `
+          <button type="button" data-opt-id="${escapeHtml(opt.id)}"
+            class="quiz-opt w-full text-left px-4 py-3.5 rounded-2xl border border-slate-200 bg-slate-50 hover:bg-white hover:border-n3-400 text-sm sm:text-base font-medium text-slate-800 transition flex items-center gap-3 ${extraClass}">
+            <span class="w-6 h-6 rounded-full bg-white border border-slate-200 text-xs font-bold flex items-center justify-center shrink-0 text-slate-500">${idx + 1}</span>
+            <span>${escapeHtml(label)}</span>
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('quizFeedbackBox').classList.add('hidden');
+      document.getElementById('nextQuizBtn').classList.add('hidden');
+    }
+
+    document.getElementById('quizOptionsGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('button.quiz-opt');
+      if (!btn || quizState.answered) return;
+      quizState.answered = true;
+
+      const pickedId = btn.dataset.optId;
+      const q = quizState.questions[quizState.index];
+      const correct = pickedId === q.target.id;
+
+      document.querySelectorAll('button.quiz-opt').forEach(b => {
+        b.disabled = true;
+        b.classList.remove('hover:bg-white', 'hover:border-n3-400');
+        if (b.dataset.optId === q.target.id) {
+          b.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-2xl border-2 border-n3-500 bg-n3-50 text-n3-900 font-semibold text-sm sm:text-base flex items-center gap-3';
+        } else if (b.dataset.optId === pickedId && !correct) {
+          b.className = 'quiz-opt w-full text-left px-4 py-3.5 rounded-2xl border-2 border-rose-400 bg-rose-50 text-rose-800 font-semibold text-sm sm:text-base flex items-center gap-3';
+        } else {
+          b.classList.add('opacity-50');
+        }
+      });
+
+      const fb = document.getElementById('quizFeedbackBox');
+      if (correct) {
+        quizState.score++;
+        quizState.streak++;
+        fb.className = 'rounded-2xl p-4 text-sm border border-n3-200 bg-n3-50 text-n3-900';
+        fb.innerHTML = `<div class="font-bold">✓ Correct!</div><div class="mt-1 text-xs"><strong class="font-jp">${escapeHtml(q.target.jp)}</strong> (${escapeHtml(q.target.reading)}) — <span class="font-mm">${escapeHtml(q.target.mm)}</span> · ${escapeHtml(q.target.en)}</div>`;
+      } else {
+        quizState.streak = 0;
+        quizState.missed.push(q.target);
+        fb.className = 'rounded-2xl p-4 text-sm border border-rose-200 bg-rose-50 text-rose-900';
+        fb.innerHTML = `<div class="font-bold">✕ Not quite.</div><div class="mt-1 text-xs">Correct answer: <strong class="font-jp">${escapeHtml(q.target.jp)}</strong> (${escapeHtml(q.target.reading)}) — <span class="font-mm">${escapeHtml(q.target.mm)}</span> · ${escapeHtml(q.target.en)}</div>`;
+      }
+      fb.classList.remove('hidden');
+
+      document.getElementById('quizScoreLabel').textContent = `Score: ${quizState.score}`;
+      document.getElementById('quizStreakLabel').textContent = `🔥 ${quizState.streak}`;
+
+      const nextBtn = document.getElementById('nextQuizBtn');
+      nextBtn.textContent = quizState.index + 1 < quizState.questions.length ? 'Next Question →' : 'See Results';
+      nextBtn.classList.remove('hidden');
+    });
+
+    function finishQuiz() {
+      const total = quizState.questions.length;
+      const pct = total > 0 ? Math.round((quizState.score / total) * 100) : 0;
+      if (pct > state.bestQuizPct) state.bestQuizPct = pct;
+      state.quizHistory.push({ date: new Date().toISOString().slice(0, 10), score: quizState.score, total, pct });
+      if (state.quizHistory.length > 30) state.quizHistory.shift();
+      saveState();
+
+      document.getElementById('quizActivePanel').classList.add('hidden');
+      document.getElementById('quizResultPanel').classList.remove('hidden');
+
+      document.getElementById('resScore').textContent = `${quizState.score}/${total}`;
+      document.getElementById('resAccuracy').textContent = `${pct}%`;
+      document.getElementById('resBest').textContent = `${state.bestQuizPct}%`;
+
+      if (pct >= 80) {
+        document.getElementById('quizResultEmoji').textContent = '🎉';
+        document.getElementById('quizResultTitle').textContent = 'Excellent Work!';
+        document.getElementById('quizResultSub').textContent = 'You are mastering N3 Standard 2400 vocabulary!';
+        try {
+          if (typeof confetti === 'function') confetti({ particleCount: 90, spread: 70, origin: { y: 0.6 } });
+        } catch (e) {}
+      } else if (pct >= 50) {
+        document.getElementById('quizResultEmoji').textContent = '💪';
+        document.getElementById('quizResultTitle').textContent = 'Good Effort!';
+        document.getElementById('quizResultSub').textContent = 'Review the missed words below and try again.';
+      } else {
+        document.getElementById('quizResultEmoji').textContent = '📚';
+        document.getElementById('quizResultTitle').textContent = 'Keep Practicing!';
+        document.getElementById('quizResultSub').textContent = 'Flashcards are a great way to lock these words in memory.';
+      }
+
+      const missedSec = document.getElementById('quizMissedSection');
+      const missedList = document.getElementById('quizMissedList');
+      if (quizState.missed.length > 0) {
+        missedSec.classList.remove('hidden');
+        missedList.innerHTML = quizState.missed.map(w => `
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <span class="font-bold font-jp text-sm text-slate-900">${escapeHtml(w.jp)}</span>
+              <span class="text-n3-700 font-jp ml-1">(${escapeHtml(w.reading)})</span>
+              <div class="font-mm text-slate-700 mt-0.5">${escapeHtml(w.mm)} · <span class="font-sans text-slate-500">${escapeHtml(w.en)}</span></div>
+            </div>
+            <button type="button" onclick="speakJp('${escapeHtml(w.jp)}')" class="p-1.5 rounded-lg bg-white border border-slate-200 text-slate-500 hover:text-n3-700 shrink-0">🔊</button>
+          </div>
+        `).join('');
+      } else {
+        missedSec.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // VIEW 4: PROGRESS & CHART
+    // =========================================================================
+    let unitChartInstance = null;
+
+    function renderProgress() {
+      const words = getAllWords();
+      const total = words.length;
+      const p1Count = words.filter(w => w.part === 1).length;
+      const p2Count = words.filter(w => w.part === 2).length;
+      const learnedCount = words.filter(w => isLearned(w.id)).length;
+      const bmWords = words.filter(w => isBookmarked(w.id));
+      const pct = total > 0 ? Math.round((learnedCount / total) * 100) : 0;
+
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statBreakdown').textContent = `Part 1: ${p1Count} · Part 2: ${p2Count}`;
+      document.getElementById('statLearned').textContent = learnedCount;
+      document.getElementById('statLearnedPct').textContent = `${pct}% mastered`;
+      document.getElementById('statBookmarked').textContent = bmWords.length;
+      document.getElementById('statBestQuiz').textContent = state.quizHistory.length > 0 ? `${state.bestQuizPct}%` : '—';
+      document.getElementById('statQuizCount').textContent = `${state.quizHistory.length} quizzes taken`;
+
+      // Render Bookmarks list
+      const bmList = document.getElementById('bookmarkedList');
+      if (bmWords.length === 0) {
+        bmList.innerHTML = `<div class="sm:col-span-2 text-xs text-slate-400 py-6 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">No bookmarked words yet. Tap the ★ icon on any word to save it here.</div>`;
+      } else {
+        bmList.innerHTML = bmWords.map(w => `
+          <div class="bg-slate-50 rounded-xl border border-slate-200 p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="font-bold font-jp text-slate-900 truncate">${escapeHtml(w.jp)} <span class="text-xs font-normal text-n3-700">(${escapeHtml(w.reading)})</span></div>
+              <div class="text-xs text-slate-600 font-mm truncate">${escapeHtml(w.mm)} · ${escapeHtml(w.en)}</div>
+            </div>
+            <button type="button" data-unbm="${escapeHtml(w.id)}" class="text-amber-500 hover:text-slate-400 p-1 shrink-0" title="Remove bookmark">★</button>
+          </div>
+        `).join('');
+      }
+
+      // Render Chart.js Unit Mastery Bar Chart
+      const labels = UNITS.map(u => `P${u.part}U${u.unit}`);
+      const learnedData = UNITS.map(u => words.filter(w => w.part === u.part && w.unit === u.unit && isLearned(w.id)).length);
+      const remainData = UNITS.map(u => words.filter(w => w.part === u.part && w.unit === u.unit && !isLearned(w.id)).length);
+
+      const canvas = document.getElementById('unitProgressChart');
+      if (typeof Chart === 'function' && canvas) {
+        if (unitChartInstance) unitChartInstance.destroy();
+        unitChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              { label: 'Learned', data: learnedData, backgroundColor: '#16a34a', borderRadius: 4 },
+              { label: 'Remaining', data: remainData, backgroundColor: '#e2e8f0', borderRadius: 4 },
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { font: { size: 10 } } },
+              y: { stacked: true, beginAtZero: true, ticks: { stepSize: 4, font: { size: 10 } } }
+            },
+            plugins: {
+              legend: { position: 'bottom', labels: { boxWidth: 12, font: { size: 11 } } }
+            }
+          }
+        });
+      }
+    }
+
+    document.getElementById('bookmarkedList').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-unbm]');
+      if (!btn) return;
+      toggleBookmark(btn.dataset.unbm);
+      renderProgress();
+    });
+
+    // Custom Word Form
+    document.getElementById('customWordForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const part = Number(document.getElementById('cwPart').value);
+      const unit = Number(document.getElementById('cwUnit').value) || 1;
+      const jp = document.getElementById('cwJp').value.trim();
+      const reading = document.getElementById('cwReading').value.trim();
+      const mm = document.getElementById('cwMm').value.trim();
+      const en = document.getElementById('cwEn').value.trim();
+      const exJp = document.getElementById('cwExJp').value.trim();
+      if (!jp || !reading || !mm || !en) return;
+
+      const newWord = {
+        id: 'custom_' + Date.now(),
+        part, unit, jp, reading, mm, en,
+        pos: 'Custom',
+        exJp, exMm: '', exEn: ''
+      };
+      state.customWords.push(newWord);
+      saveState();
+      e.target.reset();
+      document.getElementById('cwUnit').value = unit;
+      updateHeroStats();
+      renderProgress();
+      showToast(`Added "${jp}" to Part ${part} Unit ${unit}!`);
+    });
+
+    // Export / Import JSON
+    document.getElementById('exportDataBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'kotoba-n3-2400-progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Progress exported as JSON.');
+    });
+
+    document.getElementById('importDataInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(String(reader.result));
+          state = {
+            ...defaultState,
+            ...imported,
+            learnedIds: Array.isArray(imported.learnedIds) ? imported.learnedIds : [],
+            bookmarkedIds: Array.isArray(imported.bookmarkedIds) ? imported.bookmarkedIds : [],
+            customWords: Array.isArray(imported.customWords) ? imported.customWords : [],
+            quizHistory: Array.isArray(imported.quizHistory) ? imported.quizHistory : [],
+          };
+          saveState();
+          applyDisplayPreferences();
+          updateHeroStats();
+          renderProgress();
+          showToast('Progress imported successfully!');
+        } catch (err) {
+          showToast('Invalid JSON backup file.', 'error');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    // Reset Modal
+    document.getElementById('openResetModalBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.remove('hidden');
+    });
+    document.getElementById('cancelResetBtn').addEventListener('click', () => {
+      document.getElementById('resetModal').classList.add('hidden');
+    });
+    document.getElementById('confirmResetBtn').addEventListener('click', () => {
+      state = { ...defaultState, learnedIds: [], bookmarkedIds: [], customWords: [], quizHistory: [] };
+      saveState();
+      document.getElementById('resetModal').classList.add('hidden');
+      applyDisplayPreferences();
+      updateHeroStats();
+      renderProgress();
+      showToast('All study progress has been reset.', 'info');
+    });
+
+    // =========================================================================
+    // EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    document.querySelectorAll('.nav-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('brandBtn').addEventListener('click', () => switchTab('explore'));
+
+    document.getElementById('furiganaToggleBtn').addEventListener('click', () => {
+      state.showFurigana = !state.showFurigana;
+      saveState();
+      applyDisplayPreferences();
+    });
+    document.getElementById('langModeSelect').addEventListener('change', (e) => {
+      state.langMode = e.target.value;
+      saveState();
+      applyDisplayPreferences();
+    });
+
+    // Explore Filters
+    document.getElementById('searchInput').addEventListener('input', renderExplore);
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      document.getElementById('searchInput').value = '';
+      renderExplore();
+    });
+    document.getElementById('partFilter').addEventListener('change', (e) => {
+      populateUnitSelect(document.getElementById('unitFilter'), e.target.value);
+      renderExplore();
+    });
+    document.getElementById('unitFilter').addEventListener('change', renderExplore);
+    document.getElementById('statusFilter').addEventListener('change', renderExplore);
+    document.getElementById('expandAllExBtn').addEventListener('click', (e) => {
+      expandAllExamples = !expandAllExamples;
+      e.target.textContent = expandAllExamples ? 'Hide Examples' : 'Show Examples';
+      renderExplore();
+    });
+    function resetExploreFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('partFilter').value = 'all';
+      populateUnitSelect(document.getElementById('unitFilter'), 'all');
+      document.getElementById('statusFilter').value = 'all';
+      renderExplore();
+    }
+    document.getElementById('resetFiltersBtn').addEventListener('click', resetExploreFilters);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetExploreFilters);
+
+    // Flashcard Events
+    document.getElementById('fcPartFilter').addEventListener('change', (e) => {
+      populateUnitSelect(document.getElementById('fcUnitFilter'), e.target.value);
+      buildFlashcardDeck(); renderFlashcard();
+    });
+    document.getElementById('fcUnitFilter').addEventListener('change', () => { buildFlashcardDeck(); renderFlashcard(); });
+    document.getElementById('fcScopeFilter').addEventListener('change', () => { buildFlashcardDeck(); renderFlashcard(); });
+    document.getElementById('fcShuffleBtn').addEventListener('click', () => { buildFlashcardDeck(true); renderFlashcard(); showToast('Deck shuffled!', 'info'); });
+    document.getElementById('fcCardWrapper').addEventListener('click', (e) => {
+      if (e.target.closest('button')) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fcInner').classList.toggle('rotate-y-180', fcFlipped);
+    });
+    document.getElementById('fcPrevBtn').addEventListener('click', () => fcStep(-1));
+    document.getElementById('fcNextBtn').addEventListener('click', () => fcStep(1));
+    document.getElementById('fcPracticeBtn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      const w = fcDeck[fcIndex];
+      if (isLearned(w.id)) toggleLearned(w.id);
+      fcStep(1);
+    });
+    document.getElementById('fcGotItBtn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      const w = fcDeck[fcIndex];
+      if (!isLearned(w.id)) toggleLearned(w.id);
+      showToast(`Marked "${w.jp}" as learned!`);
+      fcStep(1);
+    });
+    document.getElementById('fcSpeakBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (fcDeck[fcIndex]) speakJp(fcDeck[fcIndex].jp);
+    });
+    document.getElementById('fcSpeakExBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (fcDeck[fcIndex]?.exJp) speakJp(fcDeck[fcIndex].exJp);
+    });
+    document.getElementById('fcBookmarkBtn').addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!fcDeck[fcIndex]) return;
+      toggleBookmark(fcDeck[fcIndex].id);
+      renderFlashcard();
+    });
+
+    // Keyboard shortcuts for flashcards
+    document.addEventListener('keydown', (e) => {
+      if (currentTab !== 'flashcards') return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        fcFlipped = !fcFlipped;
+        document.getElementById('fcInner').classList.toggle('rotate-y-180', fcFlipped);
+      } else if (e.code === 'ArrowRight') {
+        fcStep(1);
+      } else if (e.code === 'ArrowLeft') {
+        fcStep(-1);
+      }
+    });
+
+    // Quiz Events
+    document.getElementById('quizPartSelect').addEventListener('change', (e) => {
+      populateUnitSelect(document.getElementById('quizUnitSelect'), e.target.value);
+    });
+    document.getElementById('startQuizBtn').addEventListener('click', startQuiz);
+    document.getElementById('quizSpeakBtn').addEventListener('click', () => {
+      const q = quizState.questions[quizState.index];
+      if (q) speakJp(q.target.jp);
+    });
+    document.getElementById('nextQuizBtn').addEventListener('click', () => {
+      if (quizState.index + 1 < quizState.questions.length) {
+        quizState.index++;
+        renderQuizQuestion();
+      } else {
+        finishQuiz();
+      }
+    });
+    document.getElementById('quitQuizBtn').addEventListener('click', () => {
+      document.getElementById('quizActivePanel').classList.add('hidden');
+      document.getElementById('quizSetupPanel').classList.remove('hidden');
+    });
+    document.getElementById('retakeQuizBtn').addEventListener('click', () => {
+      document.getElementById('quizResultPanel').classList.add('hidden');
+      document.getElementById('quizSetupPanel').classList.remove('hidden');
+    });
+    document.getElementById('quizToExploreBtn').addEventListener('click', () => {
+      document.getElementById('quizResultPanel').classList.add('hidden');
+      document.getElementById('quizSetupPanel').classList.remove('hidden');
+      switchTab('explore');
+    });
+
+    // Initialize App
+    function init() {
+      populateUnitSelect(document.getElementById('unitFilter'), 'all');
+      populateUnitSelect(document.getElementById('fcUnitFilter'), 'all');
+      populateUnitSelect(document.getElementById('quizUnitSelect'), 'all');
+      applyDisplayPreferences();
+      updateHeroStats();
+      switchTab('explore');
+    }
+    init();
+  </script>
+</body>
+</html>
